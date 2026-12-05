@@ -1445,9 +1445,15 @@ let flavSkew = () => {};
     el.addEventListener('pointerleave', () => { el.classList.remove('lit'); rect = null; rx(0); ry(0); gsap.to(spin, { timeScale: 1, duration: 1.2, ease: 'power2.out' }); });
     el.addEventListener('click', e => { const b = e.target.closest('.fc-pods button'); openDrawer(b ? +b.dataset.i : PRODUCTS.findIndex(p => p.id === el.dataset.pod)); });
   });
+  gsap.set(fcards.map(c => c.el), { opacity: 0, y: 140, rotationY: -28 });
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return; io.disconnect();
-    gsap.from(fcards.map(c => c.el), { y: 140, rotationY: -28, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .09 });
+    // proxies: the card's own transform is owned by the skew/tilt quickTo tweens, which kill a direct from-tween on the same target
+    fcards.forEach(({ el }, i) => {
+      const pr = { k: 0 };
+      gsap.to(pr, { k: 1, duration: 1.3, ease: 'expo.out', delay: i * .09,
+        onUpdate: () => gsap.set(el, { opacity: pr.k, y: (1 - pr.k) * 140, rotationY: (1 - pr.k) * -28 }) });
+    });
   }, { threshold: .2 });
   io.observe(flav);
 })();
@@ -1513,7 +1519,8 @@ function initButtons() {
   if (!window.gsap) return;
   $$('.btn').forEach(b => {
     if (b._btn) return; b._btn = true;
-    const dynamic = b.id === 'drAdd' || b.type === 'submit';
+    // only buttons whose label is rewritten at runtime skip the split (a bare <button> reports type "submit", so don't test that)
+    const dynamic = b.id === 'drAdd' || !!$('.btxt', b);
     let fill = null, r1 = [], r2 = [], arr = [];
     if (!dynamic) {
       const ar = $('.ar', b), arrow = ar ? ar.textContent.trim() : '';

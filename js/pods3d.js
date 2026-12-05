@@ -161,7 +161,7 @@ function buildV155() {
     x.strokeStyle = '#f5f5fa'; x.lineWidth = 5; x.beginPath(); x.moveTo(w * .2, h * .1); x.lineTo(w * .28, h * .07); x.lineTo(w * .36, h * .1); x.stroke();
   }), W, H);
   const body = new THREE.Mesh(extrude(rrShape(W, H, .03), D, .018), [
-    phys({ map: front(true), roughness: .58, metalness: .2 }), phys({ color: '#15151b', roughness: .45, metalness: .35 }), phys({ map: front(false), roughness: .58, metalness: .2 })]);
+    phys({ map: front(true), roughness: .72, metalness: 0, envMapIntensity: .55 }), phys({ color: '#15151b', roughness: .45, metalness: .35 }), phys({ map: front(false), roughness: .72, metalness: 0, envMapIntensity: .55 })]);
   body.position.y = H / 2; g.add(body);
   addMouth(g, .2, .15, .17, .13, H, '#0b0b10');
   return g;
