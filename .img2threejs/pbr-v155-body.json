@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "confidence": 0.797,
+  "estimatedFidelity": 0.797,
+  "targetThreshold": 0.7,
+  "materialId": "v155-body",
+  "sourceImage": "C:\\Nova pasta\\vapo073\\.img2threejs\\crops\\v155-body.png",
+  "outDir": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr",
+  "palette": [
+    "#271E35",
+    "#423155",
+    "#593E6A",
+    "#0F091F",
+    "#CFBDDC"
+  ],
+  "maps": {
+    "albedo": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\v155-body_albedo.png",
+      "url": "v155-body_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+    },
+    "roughness": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\v155-body_roughness.png",
+      "url": "v155-body_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+    },
+    "height": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\v155-body_height.png",
+      "url": "v155-body_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+    },
+    "normal": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\v155-body_normal.png",
+      "url": "v155-body_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+    },
+    "ao": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\v155-body_ao.png",
+      "url": "v155-body_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+    }
+  },
+  "diagnostics": {
+    "sourceWidth": 60,
+    "sourceHeight": 110,
+    "mapSize": 1024,
+    "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 110
+    },
+    "mask": {
+      "backgroundColor": "#4E244C",
+      "backgroundNoise": 72.945,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 0.9973
+    },
+    "mapStats": {
+      "valueRange": 0.3505,
+      "heightP90Gradient": 0.06773,
+      "roughnessBase": 0.7,
+      "roughnessVariation": 0.114,
+      "normalStrength": 0.236,
+      "blurRadius": 21
+    },
+    "palette": [
+      "#271E35",
+      "#423155",
+      "#593E6A",
+      "#0F091F",
+      "#CFBDDC"
+    ]
+  },
+  "warnings": [
+    "image is not clearly isolated from background; using most pixels as material evidence",
+    "object/background separation is weak",
+    "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+  ],
+  "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+}

@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "confidence": 0.86,
+  "estimatedFidelity": 0.86,
+  "targetThreshold": 0.7,
+  "materialId": "lumma20-tank",
+  "sourceImage": "C:\\Nova pasta\\vapo073\\.img2threejs\\crops\\lumma20-tank.png",
+  "outDir": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr",
+  "palette": [
+    "#0C0D0E",
+    "#B5BFAB",
+    "#20251F",
+    "#374133",
+    "#576365"
+  ],
+  "maps": {
+    "albedo": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\lumma20-tank_albedo.png",
+      "url": "lumma20-tank_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+    },
+    "roughness": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\lumma20-tank_roughness.png",
+      "url": "lumma20-tank_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+    },
+    "height": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\lumma20-tank_height.png",
+      "url": "lumma20-tank_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+    },
+    "normal": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\lumma20-tank_normal.png",
+      "url": "lumma20-tank_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+    },
+    "ao": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\lumma20-tank_ao.png",
+      "url": "lumma20-tank_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+    }
+  },
+  "diagnostics": {
+    "sourceWidth": 60,
+    "sourceHeight": 70,
+    "mapSize": 1024,
+    "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 70
+    },
+    "mask": {
+      "backgroundColor": "#2B3737",
+      "backgroundNoise": 66.851,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 0.8998
+    },
+    "mapStats": {
+      "valueRange": 0.7747,
+      "heightP90Gradient": 0.04503,
+      "roughnessBase": 0.712,
+      "roughnessVariation": 0.086,
+      "normalStrength": 0.209,
+      "blurRadius": 21
+    },
+    "palette": [
+      "#0C0D0E",
+      "#B5BFAB",
+      "#20251F",
+      "#374133",
+      "#576365"
+    ]
+  },
+  "warnings": [
+    "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+  ],
+  "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+}

@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "confidence": 0.86,
+  "estimatedFidelity": 0.86,
+  "targetThreshold": 0.7,
+  "materialId": "te30-screen",
+  "sourceImage": "C:\\Nova pasta\\vapo073\\.img2threejs\\crops\\te30-screen.png",
+  "outDir": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr",
+  "palette": [
+    "#080B1C",
+    "#010109",
+    "#17213B",
+    "#3E4A67",
+    "#9196B2"
+  ],
+  "maps": {
+    "albedo": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\te30-screen_albedo.png",
+      "url": "te30-screen_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+    },
+    "roughness": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\te30-screen_roughness.png",
+      "url": "te30-screen_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+    },
+    "height": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\te30-screen_height.png",
+      "url": "te30-screen_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+    },
+    "normal": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\te30-screen_normal.png",
+      "url": "te30-screen_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+    },
+    "ao": {
+      "path": "C:\\Nova pasta\\vapo073\\.img2threejs\\pbr\\te30-screen_ao.png",
+      "url": "te30-screen_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+    }
+  },
+  "diagnostics": {
+    "sourceWidth": 75,
+    "sourceHeight": 48,
+    "mapSize": 1024,
+    "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 75,
+      "height": 48
+    },
+    "mask": {
+      "backgroundColor": "#B0A0C0",
+      "backgroundNoise": 295.949,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 0.6203
+    },
+    "mapStats": {
+      "valueRange": 0.4959,
+      "heightP90Gradient": 0.06186,
+      "roughnessBase": 0.694,
+      "roughnessVariation": 0.1,
+      "normalStrength": 0.229,
+      "blurRadius": 21
+    },
+    "palette": [
+      "#080B1C",
+      "#010109",
+      "#17213B",
+      "#3E4A67",
+      "#9196B2"
+    ]
+  },
+  "warnings": [
+    "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+  ],
+  "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+}
