@@ -1,0 +1,10 @@
+{
+  "name": "vapor073",
+  "private": true,
+  "description": "VAPOR 073 — vitrine de pods com contas e histórico de pedidos",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "pedidos": "node server/admin.mjs list"
+  }
+}

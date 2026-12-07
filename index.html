@@ -419,6 +419,100 @@ section{position:relative}
 .toast .tt.nt{display:none}
 .toast.plain{padding:14px 24px}
 
+/* ---------- conta: botão, login, meus pedidos ---------- */
+.acct-pill{height:42px;padding:0 16px 0 7px;border:1px solid rgba(255,255,255,.22);border-radius:99px;display:flex;align-items:center;gap:10px;
+  font:600 12px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:border-color .3s}
+.acct-pill:hover{border-color:rgba(255,255,255,.5)}
+@media (min-width:861px){.acct-pill{margin-left:-20px}}
+.acct-pill[hidden]{display:none}
+.acct-pill .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1b1730;border:1px solid var(--line);font:700 12px/1 Inter;letter-spacing:0;color:#d6d3ea}
+.acct-pill.in .av{background:var(--grad);border-color:transparent;color:#fff}
+.acct-pill .av svg{width:15px;height:15px}
+.cart-hint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-2px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(155,92,255,.1);font-size:12.5px;color:#cfcbe6}
+.cart-hint[hidden]{display:none}
+.cart-hint button{font:600 11px/1 "Barlow Semi Condensed";letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.auth{position:fixed;inset:0;z-index:190;display:grid;place-items:center;padding:16px;background:rgba(6,5,10,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+.auth.on{opacity:1;pointer-events:auto}
+.auth-box{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:none;background:#0f0d18;border:1px solid var(--line);border-radius:28px;padding:30px 30px 26px;
+  transform:translateY(24px) scale(.97);transition:transform .6s var(--out);box-shadow:0 50px 120px -30px #000}
+.auth.on .auth-box{transform:none}
+.auth-box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(56,225,255,.5),transparent 35%,transparent 65%,rgba(255,63,164,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.auth-box .xbtn{position:absolute;right:18px;top:18px}
+.auth-w{font:900 22px/1 Orbitron;letter-spacing:.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{position:relative;display:flex;border-bottom:1px solid var(--line);margin:22px 0 22px}
+.tabs button{flex:1;padding:12px 0 14px;font:600 12px/1 "Barlow Semi Condensed";letter-spacing:.22em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.tabs button.on{color:var(--ink)}
+.tabs .ink{position:absolute;left:0;bottom:-1px;height:2px;width:50%;background:var(--grad);transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s var(--io)}
+.auth h3{font:600 40px/.92 "Barlow Condensed";text-transform:uppercase}
+.auth-sub{color:var(--mute);font-size:14px;margin:8px 0 20px}
+.auth .fld input{width:100%}
+.auth .reg{display:none}
+.auth.reg .reg{display:flex}
+.auth p.reg{display:none}
+.auth.reg p.reg{display:block}
+.pw{position:relative}
+.pw input{padding-right:92px}
+.pw button{position:absolute;right:8px;top:8px;height:34px;padding:0 12px;border-radius:10px;font:600 10.5px/1 "Barlow Semi Condensed";letter-spacing:.18em;color:var(--mute)}
+.pw button:hover{color:#fff}
+.auth-err{min-height:20px;margin:2px 0 10px;font-size:13px;color:#ff7aa8}
+.auth .btn{width:100%;height:54px}
+.auth.loading .spin{display:block}
+.auth.loading .btxt{display:none}
+.auth-legal{margin-top:14px;font-size:12px;color:#6f6a8c;text-align:center}
+.fld input.bad{border-color:#ff5d8f}
+.auth input[type=date]{color-scheme:dark}
+/* painel da conta */
+.acct .dr-name{margin:6px 0 4px}
+.acct .acct-mail{color:var(--mute);font-size:14px}
+.tabp{display:none}
+.tabp.on{display:block;animation:tabIn .5s var(--out)}
+@keyframes tabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ord-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ord-sum div{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#0c0a15}
+.ord-sum b{display:block;font:600 30px/1 "Barlow Condensed";margin-top:8px}
+.ord{position:relative;border:1px solid var(--line);border-radius:20px;background:#0c0a15;padding:18px 18px 16px;margin-bottom:14px;overflow:hidden}
+.ord::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc,#ffb547)}
+.ord-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ord-code{font:600 13px/1 "Barlow Semi Condensed";letter-spacing:.22em;color:var(--ink)}
+.ord-h small{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.st{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:99px;font:600 10.5px/1 "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent)}
+.st i{width:6px;height:6px;border-radius:50%;background:var(--sc);box-shadow:0 0 8px var(--sc)}
+.trk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
+.trk span{height:3px;border-radius:2px;background:#26223a}
+.trk span.on{background:var(--sc)}
+.trk-l{display:grid;grid-template-columns:repeat(3,1fr);font:600 9.5px/1 "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;color:#6f6a8c}
+.trk-l span:nth-child(2){text-align:center}.trk-l span:nth-child(3){text-align:right}
+.ord ul{list-style:none;margin:12px 0 0}
+.ord li{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ord li .cthumb{width:46px;height:46px}
+.ord li .cthumb img{height:56px}
+.ord li b{font:600 17px/1 "Barlow Condensed";text-transform:uppercase;display:block}
+.ord li small{font-size:12px;color:var(--mute)}
+.ord li .pr{font:600 15px/1 "Barlow Condensed"}
+.ord-f{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid var(--line);font:600 12px "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ord-f b{font:600 22px/1 "Barlow Condensed";letter-spacing:0;color:var(--ink)}
+.ord-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mini{height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font:600 11px/1 "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s,background-color .3s,color .3s}
+.mini:hover{border-color:#fff}
+.mini.pri{background:#f1efff;color:#0c0a16;border-color:#f1efff}
+.mini.pri:hover{background:#fff}
+.mini.danger{color:#ff7aa8;border-color:rgba(255,93,143,.35)}
+.mini.danger.arm{background:#ff3fa4;color:#fff;border-color:#ff3fa4}
+.mini:disabled{opacity:.5;pointer-events:none}
+.ord-empty{text-align:center;padding:46px 10px;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
+.ord-empty h4{font:600 30px/1 "Barlow Condensed";text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.ord-empty .mini{margin-top:18px}
+.ord-skel{height:150px;border-radius:20px;margin-bottom:14px;background:linear-gradient(100deg,#0c0a15 30%,#17132a 50%,#0c0a15 70%);background-size:300% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-150% 0}}
+.prof{border-top:1px solid var(--line)}
+.prof div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.prof dt{font:600 10.5px/1.4 "Barlow Semi Condensed";letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.prof-a{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.prof-note{margin-top:22px;font-size:12.5px;color:#6f6a8c}
+
 /* age gate */
 .gate{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 40%,#1a1236,#07060c);transition:opacity .7s var(--out)}
 .gate.off{opacity:0;pointer-events:none}
@@ -455,6 +549,9 @@ body.has-cur.hide-cur .cur{opacity:0}
   .hint{display:none}
   .cart-pill{padding:0 6px 0 14px;gap:8px}
   .cart-pill .cl{display:none}
+  .acct-pill{padding:0 6px}
+  .acct-pill .al{display:none}
+  .auth-box{padding:26px 20px 22px}
   .brand-name{font-size:17px}
   .stats{grid-template-columns:repeat(3,1fr);gap:16px}
   .cols{grid-template-columns:1fr;gap:42px}
@@ -509,6 +606,7 @@ body.has-cur.hide-cur .cur{opacity:0}
     <a href="#pedido" data-go="pedido">PEDIDO</a>
   </nav>
   <button class="cart-pill" id="cartBtn" aria-haspopup="true" aria-expanded="false" aria-label="Carrinho"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cl">CARRINHO</span> <span class="badge" id="badge">0</span></button>
+  <button class="acct-pill" id="acctBtn" hidden aria-label="Entrar na sua conta"><span class="av" id="acctAv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg></span><span class="al" id="acctLbl">ENTRAR</span></button>
   <a class="btn mag" href="#pedido" data-go="pedido">Chame no Direct</a>
 </header>
 
@@ -516,6 +614,7 @@ body.has-cur.hide-cur .cur{opacity:0}
   <h5>SEU CARRINHO</h5>
   <div class="cart-lines" id="cartLines"></div>
   <div class="cart-tot"><span>TOTAL</span><b id="cartTot">R$ 0</b></div>
+  <div class="cart-hint" id="cartHint" hidden><span>Entre para salvar este pedido em Meus pedidos.</span><button type="button" id="cartLogin">Entrar</button></div>
   <button class="btn" id="checkout">Finalizar no Direct <span class="ar">→</span></button>
 </div>
 
@@ -677,6 +776,47 @@ body.has-cur.hide-cur .cur{opacity:0}
     <div class="dsec din"><span class="lbl">Na vitrine</span><div class="shots" id="drShots"></div></div>
   </div>
   <div class="dr-foot"><button class="btn" id="drAdd">Adicionar ao carrinho · <span id="drPrice">R$ 0</span></button></div>
+</aside>
+
+<!-- conta: login / cadastro -->
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="authT" aria-hidden="true" inert>
+  <div class="auth-box">
+    <button class="xbtn" id="authClose" type="button" aria-label="Fechar">✕</button>
+    <div class="auth-w">VAPOR Ø73</div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-mode="login" class="on">Entrar</button><button type="button" role="tab" data-mode="reg">Criar conta</button><span class="ink"></span></div>
+    <h3 id="authT">Bem-vindo de volta</h3>
+    <p class="auth-sub" id="authSub">Entre para acompanhar seus pedidos.</p>
+    <form id="authForm" novalidate>
+      <div class="fg" style="grid-template-columns:1fr">
+        <div class="fld full reg"><label for="aName">Nome</label><input id="aName" autocomplete="name" maxlength="60" placeholder="Como devemos te chamar?"></div>
+        <div class="fld full"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"></div>
+        <div class="fld full"><label for="aPass">Senha</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" maxlength="200" placeholder="Mínimo 8 caracteres"><button type="button" id="aShow" aria-label="Mostrar senha">MOSTRAR</button></div></div>
+        <div class="fld full reg"><label for="aBirth">Data de nascimento</label><input id="aBirth" type="date"></div>
+      </div>
+      <div class="auth-err" id="authErr" role="alert"></div>
+      <button class="btn" id="authSubmit" type="submit"><span class="btxt" id="authBtxt">Entrar <span class="ar">→</span></span><span class="spin"></span></button>
+      <p class="auth-legal reg">Conta exclusiva para maiores de 18 anos. Usamos seus dados só para registrar e acompanhar seus pedidos.</p>
+    </form>
+  </div>
+</div>
+
+<!-- conta: meus pedidos -->
+<aside class="drawer acct" id="acct" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="acctName" inert>
+  <div class="dr-scroll acc-scroll" id="acctScroll">
+    <div class="dr-top din"><span class="lbl c">✦ Minha conta</span><button class="xbtn" id="acctClose" type="button" aria-label="Fechar">✕</button></div>
+    <h3 class="dr-name din" id="acctName">Olá</h3>
+    <p class="acct-mail din" id="acctMail"></p>
+    <div class="tabs din" role="tablist"><button type="button" role="tab" data-tab="ord" class="on">Meus pedidos</button><button type="button" role="tab" data-tab="prof">Meus dados</button><span class="ink"></span></div>
+    <div class="tabp on din" data-p="ord">
+      <div class="ord-sum" id="ordSum"></div>
+      <div id="ordList"></div>
+    </div>
+    <div class="tabp" data-p="prof">
+      <dl class="prof" id="profDl"></dl>
+      <div class="prof-a"><button class="mini danger" type="button" id="logout">Sair da conta</button></div>
+      <p class="prof-note">O status dos pedidos é atualizado pela loja depois da confirmação no Direct.</p>
+    </div>
+  </div>
 </aside>
 
 <div class="lightbox" id="lb"><div class="lb-print" id="lbPrint"><div class="crop" id="lbCrop"></div><div class="lb-cap"><span id="lbCap">VAPOR Ø73</span><span>▸ 073A</span></div></div></div>
@@ -1103,7 +1243,7 @@ function goSection(id) {
 let wAcc = 0, wLock = false, wAccT = 0;
 addEventListener('wheel', e => {
   if (e.ctrlKey) return;
-  if (modal) { if (!e.target.closest('#drScroll,.cart-lines')) e.preventDefault(); return; }
+  if (modal) { if (!e.target.closest('#drScroll,.cart-lines,.acc-scroll,.auth-box')) e.preventDefault(); return; }
   if (document.body.classList.contains('locked')) { e.preventDefault(); return; }
   const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1);
   const y = scrollY;
@@ -1208,7 +1348,7 @@ stage.addEventListener('pointerleave', () => { if (hovActive) { hovActive = fals
 $('#hView').onclick = () => openDrawer(active);
 
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDrawer(); closeLB(); toggleCart(false); return; }
+  if (e.key === 'Escape') { closeDrawer(); closeLB(); toggleCart(false); closeAuth(); closeAcct(); return; }
   if (modal || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const inHero = scrollY <= heroEnd + 4;
   if (!inHero) return;
@@ -1682,12 +1822,13 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('#cartPop,
 function orderText(lines, name, recv) {
   const tot = lines.reduce((s, l) => s + l.total, 0);
   return `Olá, Vapor 073! ${name ? 'Aqui é ' + name + '. ' : ''}Quero fazer um pedido:\n` +
-    lines.map(l => { const p = PRODUCTS.find(x => x.id === l.id); return `• ${l.qty}x ${p.name} ${p.em} — ${l.flavor}${l.kit ? ' + cabo USB-C' : ''} (${fmt(l.total)})`; }).join('\n') +
+    lines.map(l => { const p = PRODUCTS.find(x => x.id === l.id); return `• ${l.qty}x ${p ? p.name + ' ' + p.em : l.label} — ${l.flavor}${l.kit ? ' + cabo USB-C' : ''} (${fmt(l.total)})`; }).join('\n') +
     `\nTotal: ${fmt(tot)}${recv ? '\nRecebimento: ' + recv : ''}`;
 }
 async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
 $('#checkout').onclick = async () => {
   if (!cart.length) { toast('Carrinho vazio — escolha um pod primeiro'); return; }
+  if (me) return checkoutSaved();
   const ok = await copyText(orderText(cart));
   toggleCart(false);
   toast(ok ? 'Pedido copiado — é só colar no nosso Direct' : 'Abrindo o Direct…');
@@ -1748,16 +1889,260 @@ form.addEventListener('submit', e => {
     const p = PRODUCTS[+fModel.value];
     let t = p.price * fQ; if (fQ >= 3) t *= .9;
     const line = { id: p.id, flavor: fFlavor.value, qty: fQ, kit: false, total: Math.round(t * 100) / 100 };
-    const code = 'V073-' + String(Math.floor(1000 + Math.random() * 9000));
-    const txt = orderText([line], name, $('#fRecv').value) + `\nCódigo: ${code}`;
+    const recv = $('#fRecv').value;
+    let code = '', saved = false;
+    if (me) {
+      try {
+        const { order } = await api('/api/orders', { body: { items: [{ id: p.id, flavor: line.flavor, qty: fQ, kit: false }], receive: recv } });
+        code = order.code; line.total = order.total; saved = true;
+        if (orders) orders.unshift(order);
+      } catch (err) {
+        if (err.status === 401) setUser(null);
+        toast(err.status === 401 ? 'Sessão expirada — o pedido segue pelo Direct, sem salvar na conta' : 'Não deu para salvar na conta — o pedido segue pelo Direct');
+      }
+    }
+    if (!code) code = 'V073-' + String(Math.floor(1000 + Math.random() * 9000));
+    const txt = orderText([line], name, recv) + `\nCódigo: ${code}`;
     const ok = await copyText(txt);
-    $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${fFlavor.value} · ${fmt(line.total)}${ok ? ' — mensagem copiada, é só colar no Direct.' : ''}`;
+    const note = saved ? ' Salvo em Meus pedidos.' : (authOn && !me ? ' Entre na sua conta para acompanhar os próximos.' : '');
+    $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${fFlavor.value} · ${fmt(line.total)}${ok ? ' — mensagem copiada, é só colar no Direct.' : ''}${note}`;
     $('#doneCode').textContent = code;
     form.classList.remove('loading'); form.classList.add('ok');
     confetti();
-    setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); }, 9000);
+    setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); if (me) $('#fName').value = firstName(me.name); }, 9000);
   }, 1100);
 });
+
+/* ===================== conta: login + meus pedidos ===================== */
+// Funciona quando o site roda pelo server/server.mjs. Num host estático a API
+// não responde, o botão de conta fica oculto e o site segue como vitrine.
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function api(path, { body } = {}) {
+  const opt = { method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin', headers: {} };
+  if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  let r, data = {};
+  try { r = await fetch(path, opt); } catch (e) { const err = new Error('Sem conexão com a loja. Tente de novo.'); err.status = 0; throw err; }
+  try { data = await r.json(); } catch (e) { }
+  if (!r.ok) { const err = new Error(data.error || 'Não foi possível concluir agora. Tente de novo.'); err.status = r.status; throw err; }
+  return data;
+}
+const firstName = n => String(n || '').trim().split(/\s+/)[0];
+const fmtDate = (s, time = true) => {
+  const d = new Date(s); if (isNaN(d)) return '';
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ de /g, ' ').replace('.', '') +
+    (time ? ' · ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '');
+};
+function ageOf(iso) {
+  const [y, m, d] = iso.split('-').map(Number), n = new Date();
+  let a = n.getFullYear() - y; if (n.getMonth() + 1 < m || (n.getMonth() + 1 === m && n.getDate() < d)) a--;
+  return a;
+}
+function calcLine(p, qty, kit) { let t = p.price * qty; if (qty >= 3) t *= .9; if (kit) t += KIT_PRICE; return Math.round(t * 100) / 100; }
+
+let me = null, authOn = false, orders = null, authMode = 'login', afterAuth = null;
+const acctBtn = $('#acctBtn'), auth = $('#auth'), acct = $('#acct'), personSVG = $('#acctAv').innerHTML;
+$('#aBirth').max = new Date().toISOString().slice(0, 10);
+
+function setUser(u) {
+  me = u || null;
+  acctBtn.classList.toggle('in', !!me);
+  $('#acctLbl').textContent = me ? firstName(me.name).toUpperCase().slice(0, 14) : 'ENTRAR';
+  $('#acctAv').innerHTML = me ? esc(firstName(me.name).charAt(0).toUpperCase()) : personSVG;
+  acctBtn.setAttribute('aria-label', me ? 'Minha conta e meus pedidos' : 'Entrar na sua conta');
+  $('#cartHint').hidden = !!me || !authOn;
+  if (me && !$('#fName').value) $('#fName').value = firstName(me.name);
+  if (!me) orders = null;
+}
+api('/api/auth/me').then(d => { authOn = true; acctBtn.hidden = false; setUser(d.user); }).catch(() => { });
+
+/* login / cadastro */
+function authErr(msg, el) {
+  $('#authErr').textContent = msg;
+  $$('#authForm input').forEach(i => i.classList.toggle('bad', i === el));
+  if (el) el.focus();
+}
+function setMode(m) {
+  authMode = m; const reg = m === 'reg';
+  auth.classList.toggle('reg', reg);
+  $$('.tabs [data-mode]', auth).forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-selected', b.dataset.mode === m); });
+  $('.tabs', auth).style.setProperty('--i', reg ? 1 : 0);
+  $('#authT').textContent = reg ? 'Crie sua conta' : 'Bem-vindo de volta';
+  $('#authSub').textContent = reg ? 'Seus pedidos ficam salvos e você acompanha cada etapa.' : 'Entre para acompanhar seus pedidos.';
+  $('#authBtxt').innerHTML = (reg ? 'Criar conta' : 'Entrar') + ' <span class="ar">→</span>';
+  $('#aPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+  authErr('');
+}
+function openAuth(mode = 'login', cb = null) {
+  if (!authOn) return;
+  closeDrawer(); closeAcct(); toggleCart(false);
+  afterAuth = cb; setMode(mode);
+  auth.classList.add('on'); auth.setAttribute('aria-hidden', 'false'); auth.inert = false; modal = true;
+  setTimeout(() => (mode === 'reg' ? $('#aName') : $('#aEmail')).focus({ preventScroll: true }), 350);
+}
+function closeAuth() {
+  if (!auth.classList.contains('on')) return;
+  auth.classList.remove('on', 'loading'); auth.setAttribute('aria-hidden', 'true'); auth.inert = true;
+  afterAuth = null; modal = drawer.classList.contains('open') || acct.classList.contains('open');
+}
+$$('.tabs [data-mode]', auth).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('#authClose').onclick = closeAuth;
+auth.addEventListener('pointerdown', e => { if (e.target === auth) closeAuth(); });
+$('#aShow').onclick = () => {
+  const i = $('#aPass'), show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  $('#aShow').textContent = show ? 'OCULTAR' : 'MOSTRAR'; $('#aShow').setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+};
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (auth.classList.contains('loading')) return;
+  const reg = authMode === 'reg', name = $('#aName').value.trim(), email = $('#aEmail').value.trim(), password = $('#aPass').value, birthdate = $('#aBirth').value;
+  if (reg && name.length < 2) return authErr('Diz pra gente o seu nome.', $('#aName'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authErr('Confira o e-mail.', $('#aEmail'));
+  if (!password) return authErr('Digite sua senha.', $('#aPass'));
+  if (reg && password.length < 8) return authErr('A senha precisa de pelo menos 8 caracteres.', $('#aPass'));
+  if (reg && !birthdate) return authErr('Informe sua data de nascimento.', $('#aBirth'));
+  if (reg && ageOf(birthdate) < 18) return authErr('A conta é exclusiva para maiores de 18 anos.', $('#aBirth'));
+  authErr(''); auth.classList.add('loading');
+  try {
+    const d = await api(reg ? '/api/auth/register' : '/api/auth/login', { body: reg ? { name, email, password, birthdate } : { email, password } });
+    const cb = afterAuth;
+    setUser(d.user); closeAuth(); $('#authForm').reset();
+    $('#aPass').type = 'password'; $('#aShow').textContent = 'MOSTRAR';
+    toast(reg ? `Conta criada. Bem-vindo, ${firstName(d.user.name)}!` : `Olá de novo, ${firstName(d.user.name)}!`);
+    if (cb) cb();
+  } catch (err) {
+    auth.classList.remove('loading');
+    authErr(err.message, err.status === 409 ? $('#aEmail') : null);
+  }
+});
+
+/* painel da conta */
+const STATUS = {
+  aguardando: ['Aguardando confirmação', '#ffb547', 1],
+  confirmado: ['Confirmado', '#38e1ff', 2],
+  entregue: ['Entregue', '#3ee08f', 3],
+  cancelado: ['Cancelado', '#8e89a8', 0],
+};
+function setTab(t) {
+  $$('.tabs [data-tab]', acct).forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
+  $('.tabs', acct).style.setProperty('--i', t === 'prof' ? 1 : 0);
+  $$('.tabp', acct).forEach(p => p.classList.toggle('on', p.dataset.p === t));
+}
+$$('.tabs [data-tab]', acct).forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function openAcct(tab = 'ord') {
+  if (!me) return openAuth('login', () => openAcct(tab));
+  closeDrawer(); toggleCart(false);
+  $('#acctName').innerHTML = `Olá, <em>${esc(firstName(me.name))}</em>`;
+  $('#acctMail').textContent = me.email;
+  $('#profDl').innerHTML = [['Nome', me.name], ['E-mail', me.email], ['Cliente desde', fmtDate(me.since, false)]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  setTab(tab);
+  $$('.din', acct).forEach((el, k) => el.style.transitionDelay = (200 + k * 60) + 'ms');
+  $('#acctScroll').scrollTop = 0;
+  acct.classList.add('open'); scrim.classList.add('on'); acct.setAttribute('aria-hidden', 'false'); acct.inert = false; modal = true;
+  loadOrders();
+  setTimeout(() => $('#acctClose').focus({ preventScroll: true }), 400);
+}
+function closeAcct() {
+  if (!acct.classList.contains('open')) return;
+  $$('.din', acct).forEach(el => el.style.transitionDelay = '0ms');
+  acct.classList.remove('open'); acct.setAttribute('aria-hidden', 'true'); acct.inert = true;
+  if (!drawer.classList.contains('open')) scrim.classList.remove('on');
+  modal = drawer.classList.contains('open') || auth.classList.contains('on');
+}
+acctBtn.onclick = () => me ? openAcct() : openAuth('login');
+$('#acctClose').onclick = closeAcct;
+$('#cartLogin').onclick = () => openAuth('login', () => toggleCart(true));
+scrim.onclick = () => { closeDrawer(); closeAcct(); };
+function expired() { setUser(null); closeAcct(); toast('Sua sessão expirou — entre de novo'); }
+
+async function loadOrders() {
+  if (orders) renderOrders(); else { $('#ordSum').innerHTML = ''; $('#ordList').innerHTML = '<div class="ord-skel"></div><div class="ord-skel"></div>'; }
+  try { orders = (await api('/api/orders')).orders; renderOrders(); }
+  catch (err) {
+    if (err.status === 401) { expired(); openAuth('login', () => openAcct()); return; }
+    $('#ordList').innerHTML = `<div class="ord-empty"><h4>Sem conexão</h4><p>${esc(err.message)}</p><button class="mini" type="button" data-act="retry">Tentar de novo</button></div>`;
+  }
+}
+function renderOrders() {
+  const list = orders || [], live = list.filter(o => o.status !== 'cancelado');
+  $('#ordSum').innerHTML = `<div><span class="lbl">Pedidos</span><b>${live.length}</b></div><div><span class="lbl">Em andamento</span><b>${list.filter(o => o.status === 'aguardando' || o.status === 'confirmado').length}</b></div>`;
+  if (!list.length) {
+    $('#ordList').innerHTML = `<div class="ord-empty"><h4>Nenhum pedido ainda</h4><p>Finalize um pedido com a conta aberta e ele aparece aqui, com o status de cada etapa.</p><button class="mini pri" type="button" data-act="shop">Escolher um pod</button></div>`;
+    return;
+  }
+  $('#ordList').innerHTML = list.map(o => {
+    const [lab, col, step] = STATUS[o.status] || STATUS.aguardando, code = esc(o.code), open = o.status === 'aguardando';
+    const trk = o.status === 'cancelado' ? '' :
+      `<div class="trk">${[1, 2, 3].map(k => `<span class="${k <= step ? 'on' : ''}"></span>`).join('')}</div><div class="trk-l"><span>Recebido</span><span>Confirmado</span><span>Entregue</span></div>`;
+    const items = o.items.map(it => {
+      const p = PRODUCTS.find(x => x.id === it.id);
+      return `<li><div class="cthumb">${p ? podArt(p) : ''}</div><div><b>${esc(it.label)}</b><small>${esc(it.flavor)} · ${it.qty} un.${it.kit ? ' · cabo USB-C' : ''}</small></div><span class="pr">${fmt(it.total)}</span></li>`;
+    }).join('');
+    const acts = (open ? `<button class="mini pri" type="button" data-act="send" data-code="${code}">Enviar no Direct</button>` : '') +
+      `<button class="mini" type="button" data-act="again" data-code="${code}">Pedir de novo</button>` +
+      (open ? `<button class="mini danger" type="button" data-act="cancel" data-code="${code}">Cancelar</button>` : '');
+    return `<article class="ord" style="--sc:${col}"><div class="ord-h"><div><div class="ord-code">${code}</div><small>${fmtDate(o.createdAt)} · ${esc(o.receive)}</small></div><span class="st"><i></i>${lab}</span></div>${trk}<ul>${items}</ul><div class="ord-f"><span>Total</span><b>${fmt(o.total)}</b></div><div class="ord-a">${acts}</div></article>`;
+  }).join('');
+}
+$('#ordList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, o = orders && orders.find(x => x.code === b.dataset.code);
+  if (act === 'retry') return loadOrders();
+  if (act === 'shop') { closeAcct(); goSection('catalogo'); return; }
+  if (!o) return;
+  if (act === 'send') {
+    const ok = await copyText(orderText(o.items, firstName(me && me.name), o.receive) + `\nCódigo: ${o.code}`);
+    toast(ok ? `Pedido ${o.code} copiado — é só colar no Direct` : 'Abrindo o Direct…');
+    setTimeout(() => window.open(INSTAGRAM_URL, '_blank', 'noopener'), 600);
+  } else if (act === 'again') {
+    const add = o.items.map(it => {
+      const p = PRODUCTS.find(x => x.id === it.id);
+      if (!p || !p.flavors.some(([f]) => f === it.flavor)) return null;
+      return { id: p.id, flavor: it.flavor, qty: it.qty, kit: !!it.kit, total: calcLine(p, it.qty, !!it.kit) };
+    }).filter(Boolean);
+    if (!add.length) { toast('Esses itens saíram do catálogo'); return; }
+    cart.push(...add); renderCart(); closeAcct();
+    cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
+    setTimeout(() => toggleCart(true), 450);
+    toast(add.length < o.items.length ? 'Alguns itens saíram do catálogo — o resto voltou ao carrinho' : 'Pedido de volta no carrinho, com os preços de hoje');
+  } else if (act === 'cancel') {
+    if (!b.classList.contains('arm')) {
+      b.classList.add('arm'); b.textContent = 'Confirmar cancelamento';
+      clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Cancelar'; }, 3500);
+      return;
+    }
+    clearTimeout(b._t); b.disabled = true;
+    try {
+      const d = await api(`/api/orders/${encodeURIComponent(o.code)}/cancel`, { body: {} });
+      Object.assign(o, d.order); renderOrders(); toast(`Pedido ${o.code} cancelado`);
+    } catch (err) {
+      if (err.status === 401) { expired(); return; }
+      b.disabled = false; toast(err.message); if (err.status === 409) loadOrders();
+    }
+  }
+});
+$('#logout').onclick = async () => {
+  try { await api('/api/auth/logout', { body: {} }); } catch (e) { }
+  setUser(null); closeAcct(); toast('Você saiu da conta');
+};
+
+/* checkout com conta: grava o pedido antes de abrir o Direct */
+let checkingOut = false;
+async function checkoutSaved() {
+  if (checkingOut) return; checkingOut = true;
+  try {
+    const { order } = await api('/api/orders', { body: { items: cart.map(({ id, flavor, qty, kit }) => ({ id, flavor, qty, kit })), receive: 'Combinar no Direct' } });
+    const ok = await copyText(orderText(order.items, firstName(me.name), order.receive) + `\nCódigo: ${order.code}`);
+    if (orders) orders.unshift(order);
+    cart = []; renderCart(); toggleCart(false);
+    toast(`Pedido ${order.code} salvo em Meus pedidos${ok ? ' · mensagem copiada' : ''}`);
+    setTimeout(() => window.open(INSTAGRAM_URL, '_blank', 'noopener'), 900);
+  } catch (err) {
+    if (err.status === 401) { expired(); openAuth('login', () => toggleCart(true)); }
+    else toast(err.message);
+  } finally { checkingOut = false; }
+}
 function confetti() {
   const c = $('#confetti'), x = c.getContext('2d'), r = c.getBoundingClientRect();
   c.width = r.width; c.height = r.height;
