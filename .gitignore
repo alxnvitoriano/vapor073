@@ -1,2 +1,8 @@
 # banco local com contas e pedidos — nunca versionar
 data/
+# chaves do Turso e da Vercel
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/

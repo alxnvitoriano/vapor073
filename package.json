@@ -2,9 +2,16 @@
   "name": "vapor073",
   "private": true,
   "description": "VAPOR 073 — vitrine de pods com contas e histórico de pedidos",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "start": "node server/server.mjs",
-    "pedidos": "node server/admin.mjs list"
-  }
+    "start": "node --env-file-if-exists=.env server/server.mjs",
+    "pedidos": "node --env-file-if-exists=.env server/admin.mjs list",
+    "status": "node --env-file-if-exists=.env server/admin.mjs status"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0"
+  },
+  "type": "module"
 }
