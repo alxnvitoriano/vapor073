@@ -317,12 +317,12 @@ section{position:relative}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .form h3{font:600 34px/1 "Barlow Condensed";text-transform:uppercase;margin-bottom:6px}
 .form>p{color:var(--mute);font-size:14px;margin-bottom:24px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;min-width:0}
 .fld.full{grid-column:1/-1}
 .fld label{font:600 10.5px/1 "Barlow Semi Condensed";letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
 .fld input,.fld select{height:50px;border-radius:14px;background:#0b0915;border:1px solid var(--line);padding:0 16px;font-size:15px;outline:none;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
-.fld select{background-image:linear-gradient(45deg,transparent 50%,#8e89a8 50%),linear-gradient(135deg,#8e89a8 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.fld select{min-width:0;width:100%;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,#8e89a8 50%),linear-gradient(135deg,#8e89a8 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
 .fld input:focus,.fld select:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(155,92,255,.15)}
 .qty{display:flex;align-items:center;height:50px;border-radius:14px;background:#0b0915;border:1px solid var(--line)}
 .qty button{width:48px;height:100%;font-size:20px;color:var(--mute);transition:color .3s}
@@ -346,6 +346,9 @@ section{position:relative}
 .done p{color:#cfcbe6;margin:14px 0 6px}
 .done code{font:600 14px "Barlow Semi Condensed";letter-spacing:.24em;color:var(--cyan);margin-bottom:22px;display:block}
 .done code[hidden]{display:none}
+.who{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+.who[hidden]{display:none}
+.who b{color:var(--ink);font-weight:600}
 .done canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* footer */
@@ -627,11 +630,11 @@ body.has-cur.hide-cur .cur{opacity:0}
   <div class="cart-lines" id="cartLines"></div>
   <div class="cart-tot"><span>TOTAL</span><b id="cartTot">R$ 0</b></div>
   <div class="cart-co" id="cartCo">
-    <div class="fld"><label for="cName">Seu nome</label><input id="cName" autocomplete="name" maxlength="60" placeholder="Como devemos te chamar?"></div>
     <div class="fld"><label id="cRecvL">Recebimento</label><div class="seg" id="cRecv" role="radiogroup" aria-labelledby="cRecvL"><button type="button" role="radio" aria-checked="false" data-r="Retirada">Retirada</button><button type="button" role="radio" aria-checked="false" data-r="Entrega">Entrega</button></div></div>
   </div>
-  <div class="cart-hint" id="cartHint" hidden><span>Entre para salvar este pedido em Meus pedidos.</span><button type="button" id="cartLogin">Entrar</button></div>
-  <button class="btn" id="checkout">Finalizar no WhatsApp <span class="ar">→</span></button>
+  <p class="who" id="cWho" hidden></p>
+  <div class="cart-hint" id="cartHint" hidden><span>Para finalizar, crie sua conta ou entre. Leva 1 minuto.</span><button type="button" id="cartLogin">Criar conta</button></div>
+  <button class="btn" id="checkout"><span class="btxt" id="checkoutTxt">Finalizar no WhatsApp <span class="ar">→</span></span></button>
 </div>
 
 <main>
@@ -729,7 +732,7 @@ body.has-cur.hide-cur .cur{opacity:0}
     <div class="tl" id="tl">
       <div class="rail"><i id="rail"></i></div>
       <div class="step"><h5>01 · Escolha seu pod</h5><p>Gire o anel, abra o pod e escolha sabor e quantidade. Tudo vai para o carrinho.</p></div>
-      <div class="step"><h5>02 · Envie no WhatsApp</h5><p>O pedido abre pronto na conversa com o vendedor: seu nome, os produtos, o valor e se é entrega ou retirada. É só enviar.</p></div>
+      <div class="step"><h5>02 · Entre e envie no WhatsApp</h5><p>Com a sua conta, o pedido fica salvo e abre pronto na conversa com o vendedor: seu nome, os produtos, o valor e se é entrega ou retirada.</p></div>
       <div class="step"><h5>03 · Retire ou receba</h5><p>Combinamos retirada ou entrega e confirmamos o pagamento na conversa.</p></div>
     </div>
     <div class="info rv">
@@ -744,11 +747,10 @@ body.has-cur.hide-cur .cur{opacity:0}
       <div class="fld"><label for="fModel">Modelo</label><select id="fModel"></select></div>
       <div class="fld"><label for="fFlavor">Sabor</label><select id="fFlavor"></select></div>
       <div class="fld"><label>Quantidade</label><div class="qty" data-q><button type="button" data-d="-1" aria-label="Menos">−</button><output id="fQty">1</output><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
-      <div class="fld"><label for="fRecv">Recebimento</label><select id="fRecv"><option value="" disabled selected>Entrega ou retirada?</option><option>Retirada</option><option>Entrega</option></select></div>
-      <div class="fld full"><label for="fName">Seu nome</label><input id="fName" autocomplete="given-name" placeholder="Como devemos te chamar?" required></div>
+      <div class="fld"><label for="fRecv">Recebimento</label><select id="fRecv"><option value="" disabled selected>Escolha…</option><option>Retirada</option><option>Entrega</option></select></div>
     </div>
-    <label class="check"><input type="checkbox" id="fAge" required> Confirmo que tenho 18 anos ou mais.</label>
-    <button class="btn mag" type="submit"><span class="btxt">Enviar no WhatsApp <span class="ar">→</span></span><span class="spin"></span></button>
+    <p class="who" id="fWho">Para enviar o pedido, crie sua conta ou entre.</p>
+    <button class="btn mag" type="submit"><span class="btxt" id="fBtxt">Enviar no WhatsApp <span class="ar">→</span></span><span class="spin"></span></button>
     <div class="done" id="done">
       <canvas id="confetti"></canvas>
       <svg viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="40" stroke="url(#gck)" stroke-width="3"/><path d="M28 46 L40 58 L63 33" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1859,26 +1861,26 @@ function openWhatsApp(text) {
   else location.href = waLink(text);   // pop-up bloqueado (comum no celular): abre na mesma aba
 }
 
-/* nome + entrega/retirada no carrinho */
+/* entrega/retirada no carrinho — pedido só com conta (o nome vem da conta) */
 let cRecv = '';
-$('#cName').value = store.get('v073-name', '') || '';
 $('#cRecv').addEventListener('click', e => {
   const b = e.target.closest('[data-r]'); if (!b) return;
   cRecv = b.dataset.r;
   $$('#cRecv [data-r]').forEach(x => x.setAttribute('aria-checked', x === b));
   $('#cRecv').classList.remove('bad');
 });
-$('#cName').addEventListener('input', () => $('#cName').classList.remove('bad'));
+// sem conta não há pedido: abre o cadastro e, ao entrar, retoma de onde parou
+function needAccount(retry, sub) {
+  if (me) return false;
+  if (!authOn) { toast('Pedidos indisponíveis no momento — tente de novo em instantes'); return true; }
+  openAuth('reg', retry, sub);
+  return true;
+}
 $('#checkout').onclick = () => {
   if (!cart.length) { toast('Carrinho vazio — escolha um pod primeiro'); return; }
-  const name = $('#cName').value.trim().replace(/\s+/g, ' ');
-  if (name.length < 2) { $('#cName').classList.add('bad'); $('#cName').focus(); toast('Diz pra gente o seu nome'); return; }
   if (!cRecv) { $('#cRecv').classList.add('bad'); toast('Escolha entrega ou retirada'); return; }
-  store.set('v073-name', name);
-  if (me) return checkoutSaved(name, cRecv);
-  openWhatsApp(orderText(cart, name, cRecv));
-  toggleCart(false);
-  toast('Abrindo o WhatsApp com o seu pedido…');
+  if (needAccount(() => $('#checkout').click(), 'Para finalizar o pedido, crie sua conta. Já tem uma? Toque em Entrar.')) return;
+  checkoutSaved(me.name, cRecv);
 };
 $('#drAdd').onclick = () => {
   if (drawerIdx < 0) return;
@@ -1925,41 +1927,33 @@ fModel.onchange = fillFlavors; fillFlavors();
 let fQ = 1;
 $('[data-q]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fQ = clamp(fQ + +b.dataset.d, 1, 10); $('#fQty').textContent = fQ; });
 $('#igLink').href = INSTAGRAM_URL;
-$('#fName').value = store.get('v073-name', '') || '';
-$('#fName').addEventListener('input', () => $('#fName').classList.remove('bad'));
 $('#fRecv').addEventListener('change', () => $('#fRecv').classList.remove('bad'));
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (form.classList.contains('loading')) return;
-  const name = $('#fName').value.trim().replace(/\s+/g, ' ');
   const recv = $('#fRecv').value;
-  if (name.length < 2) { $('#fName').classList.add('bad'); $('#fName').focus(); toast('Diz pra gente o seu nome'); return; }
   if (!recv) { $('#fRecv').classList.add('bad'); $('#fRecv').focus(); toast('Escolha entrega ou retirada'); return; }
-  if (!$('#fAge').checked) { toast('Confirme que você tem 18 anos ou mais'); return; }
-  store.set('v073-name', name);
+  if (needAccount(() => form.requestSubmit(), 'Para enviar o pedido, crie sua conta. Já tem uma? Toque em Entrar.')) return;
   form.classList.add('loading');
   const p = PRODUCTS[+fModel.value];
-  const line = { id: p.id, flavor: fFlavor.value, qty: fQ, kit: false, total: calcLine(p, fQ, false) };
-  let code = '', saved = false;
-  if (me) {
-    try {
-      const { order } = await api('/api/orders', { body: { items: [{ id: p.id, flavor: line.flavor, qty: fQ, kit: false }], receive: recv } });
-      code = order.code; line.total = order.total; saved = true;
-      if (orders) orders.unshift(order);
-    } catch (err) {
-      if (err.status === 401) setUser(null);
-      toast(err.status === 401 ? 'Sessão expirada — o pedido segue pelo WhatsApp, sem salvar na conta' : 'Não deu para salvar na conta — o pedido segue pelo WhatsApp');
-    }
+  let order;
+  try {
+    ({ order } = await api('/api/orders', { body: { items: [{ id: p.id, flavor: fFlavor.value, qty: fQ, kit: false }], receive: recv } }));
+  } catch (err) {
+    form.classList.remove('loading');
+    if (err.status === 401) { expired(); openAuth('login', () => form.requestSubmit(), 'Sua sessão expirou. Entre de novo para enviar o pedido.'); }
+    else toast(err.message);
+    return;
   }
-  const txt = orderText([line], name, recv, code);
+  if (orders) orders.unshift(order);
+  const txt = orderText(order.items, me.name, order.receive, order.code);
   openWhatsApp(txt);
   $('#doneWa').href = waLink(txt);
-  const note = saved ? ' Salvo em Meus pedidos.' : (authOn && !me ? ' Entre na sua conta para acompanhar os próximos.' : '');
-  $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${line.flavor} · ${fmt(line.total)} · ${recv}.${note} Se o WhatsApp não abriu, toque abaixo.`;
-  $('#doneCode').textContent = code; $('#doneCode').hidden = !code;
+  $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${fFlavor.value} · ${fmt(order.total)} · ${order.receive}. Salvo em Meus pedidos. Se o WhatsApp não abriu, toque abaixo.`;
+  $('#doneCode').textContent = order.code;
   form.classList.remove('loading'); form.classList.add('ok');
   confetti();
-  setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); $('#fName').value = store.get('v073-name', '') || ''; }, 9000);
+  setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); }, 9000);
 });
 
 /* ===================== conta: login + meus pedidos ===================== */
@@ -1988,7 +1982,7 @@ function ageOf(iso) {
 }
 function calcLine(p, qty, kit) { let t = p.price * qty; if (qty >= 3) t *= .9; if (kit) t += KIT_PRICE; return Math.round(t * 100) / 100; }
 
-let me = null, authOn = false, orders = null, authMode = 'login', afterAuth = null;
+let me = null, authOn = false, orders = null, authMode = 'login', afterAuth = null, authReason = '';
 const acctBtn = $('#acctBtn'), auth = $('#auth'), acct = $('#acct'), personSVG = $('#acctAv').innerHTML;
 $('#aBirth').max = new Date().toISOString().slice(0, 10);
 
@@ -1999,7 +1993,11 @@ function setUser(u) {
   $('#acctAv').innerHTML = me ? esc(firstName(me.name).charAt(0).toUpperCase()) : personSVG;
   acctBtn.setAttribute('aria-label', me ? 'Minha conta e meus pedidos' : 'Entrar na sua conta');
   $('#cartHint').hidden = !!me || !authOn;
-  if (me) { for (const id of ['#fName', '#cName']) if (!$(id).value) $(id).value = me.name; }
+  $('#cWho').hidden = !me;
+  $('#cWho').innerHTML = me ? `Pedido em nome de <b>${esc(me.name)}</b>` : '';
+  $('#fWho').innerHTML = me ? `Pedido em nome de <b>${esc(me.name)}</b> · salvo em Meus pedidos` : 'Para enviar o pedido, crie sua conta ou entre.';
+  $('#checkoutTxt').innerHTML = (me ? 'Finalizar no WhatsApp' : 'Criar conta e finalizar') + ' <span class="ar">→</span>';
+  $('#fBtxt').innerHTML = (me ? 'Enviar no WhatsApp' : 'Criar conta e enviar') + ' <span class="ar">→</span>';
   if (!me) orders = null;
 }
 api('/api/auth/me').then(d => { authOn = true; acctBtn.hidden = false; setUser(d.user); }).catch(() => { });
@@ -2016,22 +2014,22 @@ function setMode(m) {
   $$('.tabs [data-mode]', auth).forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-selected', b.dataset.mode === m); });
   $('.tabs', auth).style.setProperty('--i', reg ? 1 : 0);
   $('#authT').textContent = reg ? 'Crie sua conta' : 'Bem-vindo de volta';
-  $('#authSub').textContent = reg ? 'Seus pedidos ficam salvos e você acompanha cada etapa.' : 'Entre para acompanhar seus pedidos.';
+  $('#authSub').textContent = authReason || (reg ? 'Seus pedidos ficam salvos e você acompanha cada etapa.' : 'Entre para acompanhar seus pedidos.');
   $('#authBtxt').innerHTML = (reg ? 'Criar conta' : 'Entrar') + ' <span class="ar">→</span>';
   $('#aPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
   authErr('');
 }
-function openAuth(mode = 'login', cb = null) {
+function openAuth(mode = 'login', cb = null, reason = '') {
   if (!authOn) return;
   closeDrawer(); closeAcct(); toggleCart(false);
-  afterAuth = cb; setMode(mode);
+  afterAuth = cb; authReason = reason; setMode(mode);
   auth.classList.add('on'); auth.setAttribute('aria-hidden', 'false'); auth.inert = false; modal = true;
   setTimeout(() => (mode === 'reg' ? $('#aName') : $('#aEmail')).focus({ preventScroll: true }), 350);
 }
 function closeAuth() {
   if (!auth.classList.contains('on')) return;
   auth.classList.remove('on', 'loading'); auth.setAttribute('aria-hidden', 'true'); auth.inert = true;
-  afterAuth = null; modal = drawer.classList.contains('open') || acct.classList.contains('open');
+  afterAuth = null; authReason = ''; modal = drawer.classList.contains('open') || acct.classList.contains('open');
 }
 $$('.tabs [data-mode]', auth).forEach(b => b.onclick = () => setMode(b.dataset.mode));
 $('#authClose').onclick = closeAuth;
@@ -2101,7 +2099,7 @@ function closeAcct() {
 }
 acctBtn.onclick = () => me ? openAcct() : openAuth('login');
 $('#acctClose').onclick = closeAcct;
-$('#cartLogin').onclick = () => openAuth('login', () => toggleCart(true));
+$('#cartLogin').onclick = () => openAuth('reg', () => toggleCart(true), 'Crie sua conta para finalizar o pedido. Já tem uma? Toque em Entrar.');
 scrim.onclick = () => { closeDrawer(); closeAcct(); };
 function expired() { setUser(null); closeAcct(); toast('Sua sessão expirou — entre de novo'); }
 
@@ -2141,7 +2139,7 @@ $('#ordList').addEventListener('click', async e => {
   if (act === 'shop') { closeAcct(); goSection('catalogo'); return; }
   if (!o) return;
   if (act === 'send') {
-    openWhatsApp(orderText(o.items, store.get('v073-name', '') || (me && me.name) || '', o.receive, o.code));
+    openWhatsApp(orderText(o.items, me.name, o.receive, o.code));
     toast(`Abrindo o WhatsApp com o pedido ${o.code}…`);
   } else if (act === 'again') {
     const add = o.items.map(it => {
@@ -2186,7 +2184,7 @@ async function checkoutSaved(name, recv) {
     cart = []; renderCart(); toggleCart(false);
     toast(`Pedido ${order.code} salvo em Meus pedidos · abrindo o WhatsApp`);
   } catch (err) {
-    if (err.status === 401) { expired(); openAuth('login', () => toggleCart(true)); }
+    if (err.status === 401) { expired(); openAuth('login', () => $('#checkout').click(), 'Sua sessão expirou. Entre de novo para finalizar o pedido.'); }
     else toast(err.message);
   } finally { checkingOut = false; }
 }
