@@ -50,7 +50,51 @@ CREATE TABLE IF NOT EXISTS attempts (
   at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS attempts_key ON attempts(key, at);
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  em TEXT NOT NULL,
+  price REAL NOT NULL CHECK (price > 0),
+  active INTEGER NOT NULL DEFAULT 1,
+  sort INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+-- estoque por sabor; NULL = sem controle de estoque. O CHECK impede vender além do estoque:
+-- se um pedido levaria o estoque abaixo de zero, a transação inteira é desfeita.
+CREATE TABLE IF NOT EXISTS flavors (
+  id INTEGER PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  color TEXT NOT NULL DEFAULT '#9b5cff',
+  stock INTEGER CHECK (stock IS NULL OR stock >= 0),
+  sort INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (product_id, name)
+);
+CREATE INDEX IF NOT EXISTS flavors_product ON flavors(product_id, sort);
 `;
+
+// colunas acrescentadas depois da primeira versão (ALTER só se ainda não existirem)
+const MIGRATIONS = [
+  ['order_items', 'flavor_id', 'ALTER TABLE order_items ADD COLUMN flavor_id INTEGER'],
+];
+
+async function migrate(db) {
+  for (const [table, col, sql] of MIGRATIONS) {
+    const { rows } = await db.execute(`PRAGMA table_info(${table})`);
+    if (!rows.some(r => r.name === col)) {
+      try { await db.execute(sql); } catch (e) { if (!/duplicate column/i.test(String(e.message))) throw e; }
+    }
+  }
+  // banco novo: preenche o catálogo inicial
+  const { rows } = await db.execute('SELECT COUNT(*) AS n FROM products');
+  if (Number(rows[0].n) === 0) {
+    const { SEED } = await import('./catalog.mjs');
+    await db.batch(SEED.flatMap((p, i) => [
+      { sql: 'INSERT OR IGNORE INTO products (id, name, em, price, sort) VALUES (?, ?, ?, ?, ?)', args: [p.id, p.name, p.em, p.price, i] },
+      ...p.flavors.map(([name, color], k) => ({ sql: 'INSERT OR IGNORE INTO flavors (product_id, name, color, sort) VALUES (?, ?, ?, ?)', args: [p.id, name, color, k] })),
+    ]), 'write');
+  }
+}
 
 let ready = null;
 
@@ -72,6 +116,7 @@ export function getDb() {
     }
     const db = createClient({ url, authToken });
     await db.executeMultiple(SCHEMA);
+    await migrate(db);
     return db;
   })().catch(e => { ready = null; throw e; });
   return ready;

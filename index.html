@@ -298,6 +298,7 @@ section{position:relative}
 .row .rt b{font-size:22px}
 .tag{display:inline-block;margin-top:6px;font:600 10px/1 "Barlow Semi Condensed";letter-spacing:.18em;text-transform:uppercase;padding:5px 8px;border-radius:99px;color:var(--cyan);background:rgba(56,225,255,.1)}
 .tag.am{color:var(--amber);background:rgba(255,181,71,.1)}
+.tag.out{color:var(--mute);background:rgba(255,255,255,.06)}
 
 /* order */
 .order{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;padding:16vh var(--pad);align-items:start}
@@ -397,6 +398,10 @@ section{position:relative}
 .opt i{width:12px;height:12px;border-radius:50%;background:var(--fc);box-shadow:0 0 10px var(--fc);flex:none}
 .opt b{font:600 17px/1.1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em}
 .opt.sel{border-color:var(--violet);background:rgba(155,92,255,.12)}
+.opt small{margin-left:auto;font:600 10px/1 "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.opt.out{opacity:.38;cursor:not-allowed}
+.opt.out small{color:var(--mute)}
+#drAdd:disabled{opacity:.5;cursor:not-allowed}
 .qrow{display:flex;gap:12px;align-items:center}
 .qrow .qty{width:160px}
 .qrow small{color:var(--mute);font-size:13px}
@@ -526,6 +531,8 @@ section{position:relative}
 .prof div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .prof dt{font:600 10.5px/1.4 "Barlow Semi Condensed";letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
 .prof-a{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+a.mini{display:inline-flex;align-items:center}
+.acct-admin{margin-top:14px}
 .prof-note{margin-top:22px;font-size:12.5px;color:#6f6a8c}
 
 /* age gate */
@@ -824,6 +831,7 @@ body.has-cur.hide-cur .cur{opacity:0}
     <div class="dr-top din"><span class="lbl c">✦ Minha conta</span><button class="xbtn" id="acctClose" type="button" aria-label="Fechar">✕</button></div>
     <h3 class="dr-name din" id="acctName">Olá</h3>
     <p class="acct-mail din" id="acctMail"></p>
+    <a class="mini pri din acct-admin" id="adminLink" href="/admin" hidden>Painel admin →</a>
     <div class="tabs din" role="tablist"><button type="button" role="tab" data-tab="ord" class="on">Meus pedidos</button><button type="button" role="tab" data-tab="prof">Meus dados</button><span class="ink"></span></div>
     <div class="tabp on din" data-p="ord">
       <div class="ord-sum" id="ordSum"></div>
@@ -1057,6 +1065,7 @@ const heroStates = PRODUCTS.map(() => ({ vis: false }));
 const items = PRODUCTS.map((p, i) => {
   const el = document.createElement('div');
   el.className = 'item'; el.dataset.i = i;
+  el.style.visibility = 'hidden';   // nasce em 0,0: só aparece quando o heroFrame o posiciona no anel
   el.style.setProperty('--c', p.c); el.style.setProperty('--sc', p.scale);
   el.innerHTML = `<i class="base"></i><div class="art">${podArt(p)}<div class="reticle"><i></i><i></i><i></i><i></i><b></b></div></div>`;
   const accs = p.acc.map((a, k) => {
@@ -1064,7 +1073,7 @@ const items = PRODUCTS.map((p, i) => {
     return { el: e, x: a[1], y: a[2], r: a[3], size: a[4], s: 0, v: 0, k: 90 - 12 * k, rnd: (Math.random() * 2 - 1), ph: Math.random() * 6.28 };
   });
   itemsEl.appendChild(el);
-  return { el, art: $('.art', el), accs, blur: -1, op: -1, vis: true };
+  return { el, art: $('.art', el), accs, blur: -1, op: -1, vis: false };
 });
 const dotsEl = $('#dots');
 PRODUCTS.forEach((p, i) => {
@@ -1213,7 +1222,7 @@ function fillCopy(i) {
   $('#hSub').textContent = `${p.type} · ${p.brand}`;
   $('#hDesc').textContent = p.desc;
   $('#hChips').innerHTML = p.chips.map(c => `<span class="chip">${c}</span>`).join('');
-  $('#hPrice').innerHTML = `<small>R$</small>${p.price}`;
+  $('#hPrice').innerHTML = `<small>R$</small>${fmt(p.price).slice(3)}`;
 }
 function setActive(i, first) {
   if (i === active) return;
@@ -1748,8 +1757,16 @@ function openDrawer(i) {
   $('#drDesc').textContent = p.desc;
   $('#drSpecs').innerHTML = p.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#drCond').innerHTML = ['Lacrado de fábrica', 'Código de verificação', 'Pronta entrega'].map(c => `<span class="chip">${checkSVG}${c}</span>`).join('');
-  $('#drFlavors').innerHTML = p.flavors.map(([f, c], k) => `<button class="opt${k ? '' : ' sel'}" data-k="${k}" style="--fc:${c}" type="button"><i></i><b>${f}</b></button>`).join('');
-  $$('.opt', drawer).forEach(b => b.onclick = () => { dSel.flavor = +b.dataset.k; $$('.opt', drawer).forEach(x => x.classList.toggle('sel', x === b)); });
+  dSel.flavor = Math.max(0, p.flavors.findIndex(f => left(p, f) > 0));
+  $('#drFlavors').innerHTML = p.flavors.map(([f, c], k) => {
+    const n = left(p, p.flavors[k]);
+    return `<button class="opt${k === dSel.flavor ? ' sel' : ''}${n > 0 ? '' : ' out'}" data-k="${k}" style="--fc:${esc(c)}" type="button"${n > 0 ? '' : ' disabled'}><i></i><b>${esc(f)}</b>${n <= 0 ? '<small>esgotado</small>' : n <= 3 ? `<small>últimas ${n}</small>` : ''}</button>`;
+  }).join('');
+  $$('.opt', drawer).forEach(b => b.onclick = () => {
+    dSel.flavor = +b.dataset.k; $$('.opt', drawer).forEach(x => x.classList.toggle('sel', x === b));
+    const m = Math.max(1, maxQ(p, p.flavors[dSel.flavor]));
+    if (dSel.qty > m) { dSel.qty = m; $('#drQ').textContent = m; animatePrice(); }
+  });
   const kit = $('#drKit'); kit.classList.remove('on'); kit.setAttribute('aria-pressed', 'false');
   $('#drQ').textContent = '1';
   const crops = [p.crop, [110, 250, 560, 700], [0, 0, 768, 960]];
@@ -1757,6 +1774,8 @@ function openDrawer(i) {
   $('#drShots').innerHTML = crops.map((c, k) => `<div class="print" data-k="${k}"><div class="crop"></div></div>`).join('');
   $$('.print', drawer).forEach((el, k) => { cropStyle($('.crop', el), crops[k], .8); el.onclick = () => openLB(el, crops[k], caps[k]); });
   const add = $('#drAdd'); add.classList.remove('added'); add.innerHTML = `Adicionar ao carrinho · <span id="drPrice">${fmt(p.price)}</span>`;
+  add.disabled = soldOut(p);
+  if (add.disabled) add.textContent = p.off ? 'Indisponível no momento' : 'Esgotado';
   shownPrice = p.price;
   $$('.din', drawer).forEach((el, k) => el.style.transitionDelay = drawer.classList.contains('open') ? '0ms' : (220 + k * 60) + 'ms');
   $('#drScroll').scrollTop = 0;
@@ -1790,7 +1809,12 @@ function animatePrice() {
   };
   priceAnim = requestAnimationFrame(step);
 }
-$('#drQty').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dSel.qty = clamp(dSel.qty + +b.dataset.d, 1, 10); $('#drQ').textContent = dSel.qty; animatePrice(); });
+$('#drQty').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = PRODUCTS[drawerIdx], f = p.flavors[dSel.flavor], m = f ? Math.max(1, maxQ(p, f)) : 10;
+  if (+b.dataset.d > 0 && dSel.qty >= m && m < 10) toast(`Só ${m === 1 ? 'resta 1 unidade' : `restam ${m} unidades`} de ${f[0]}`);
+  dSel.qty = clamp(dSel.qty + +b.dataset.d, 1, m); $('#drQ').textContent = dSel.qty; animatePrice();
+});
 $('#drKit').onclick = e => { dSel.kit = !dSel.kit; e.currentTarget.classList.toggle('on', dSel.kit); e.currentTarget.setAttribute('aria-pressed', dSel.kit); animatePrice(); };
 plate.addEventListener('pointermove', e => {
   if (P3) return;
@@ -1819,6 +1843,11 @@ lb.onclick = closeLB;
 /* ===================== cart ===================== */
 let cart = store.get('v073-cart', []);
 cart = Array.isArray(cart) ? cart.filter(l => PRODUCTS.some(p => p.id === l.id)) : [];
+// estoque de um sabor ([nome, cor, estoque]) descontando o que já está no carrinho; Infinity = sem controle
+const inCart = (id, flavor) => cart.reduce((s, l) => s + (l.id === id && l.flavor === flavor ? l.qty : 0), 0);
+const left = (p, f) => f[2] == null ? Infinity : Math.max(0, f[2] - inCart(p.id, f[0]));
+const maxQ = (p, f) => Math.min(10, left(p, f));
+const soldOut = p => !!p.off || !p.flavors.some(f => left(p, f) > 0);
 const badge = $('#badge'), cartPop = $('#cartPop'), cartBtn = $('#cartBtn');
 function renderCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
@@ -1885,7 +1914,9 @@ $('#checkout').onclick = () => {
 $('#drAdd').onclick = () => {
   if (drawerIdx < 0) return;
   const p = PRODUCTS[drawerIdx], add = $('#drAdd');
-  if (add.classList.contains('added')) return;
+  if (add.classList.contains('added') || add.disabled) return;
+  const fl = p.flavors[dSel.flavor];
+  if (!fl || left(p, fl) < dSel.qty) { toast(fl && left(p, fl) > 0 ? `Só restam ${left(p, fl)} de ${fl[0]} — ajuste a quantidade` : 'Este sabor esgotou'); return; }
   const line = { id: p.id, flavor: p.flavors[dSel.flavor][0], qty: dSel.qty, kit: dSel.kit, total: drawerTotal() };
   // 1 flash
   $('#flash').animate([{ opacity: 0 }, { opacity: .85, offset: .25 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
@@ -1922,10 +1953,21 @@ function toast(msg, p) {
 /* ===================== order form ===================== */
 const fModel = $('#fModel'), fFlavor = $('#fFlavor'), form = $('#form');
 fModel.innerHTML = PRODUCTS.map((p, i) => `<option value="${i}">${p.name} ${p.em} — ${fmt(p.price)}</option>`).join('');
-const fillFlavors = () => fFlavor.innerHTML = PRODUCTS[+fModel.value].flavors.map(([f]) => `<option>${f}</option>`).join('');
-fModel.onchange = fillFlavors; fillFlavors();
 let fQ = 1;
-$('[data-q]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fQ = clamp(fQ + +b.dataset.d, 1, 10); $('#fQty').textContent = fQ; });
+// limite da quantidade no formulário: estoque do sabor escolhido (menos o que já está no carrinho)
+const fMax = () => { const p = PRODUCTS[+fModel.value], f = p.flavors.find(x => x[0] === fFlavor.value); return f ? Math.max(1, maxQ(p, f)) : 10; };
+const fClamp = () => { fQ = clamp(fQ, 1, fMax()); $('#fQty').textContent = fQ; };
+function fillFlavors() {
+  const p = PRODUCTS[+fModel.value];
+  fFlavor.replaceChildren(...p.flavors.map(f => {
+    const n = left(p, f), o = new Option(f[0] + (n <= 0 ? ' — esgotado' : n <= 3 ? ` — últimas ${n}` : ''), f[0]);
+    o.disabled = n <= 0; return o;
+  }));
+  const first = [...fFlavor.options].find(o => !o.disabled); if (first) fFlavor.value = first.value;
+  fClamp();
+}
+fModel.onchange = fillFlavors; fFlavor.onchange = fClamp; fillFlavors();
+$('[data-q]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fQ = clamp(fQ + +b.dataset.d, 1, fMax()); $('#fQty').textContent = fQ; });
 $('#igLink').href = INSTAGRAM_URL;
 $('#fRecv').addEventListener('change', () => $('#fRecv').classList.remove('bad'));
 form.addEventListener('submit', async e => {
@@ -1942,7 +1984,7 @@ form.addEventListener('submit', async e => {
   } catch (err) {
     form.classList.remove('loading');
     if (err.status === 401) { expired(); openAuth('login', () => form.requestSubmit(), 'Sua sessão expirou. Entre de novo para enviar o pedido.'); }
-    else toast(err.message);
+    else { toast(err.message); if (err.status === 409 || err.status === 400) loadCatalog(); }
     return;
   }
   if (orders) orders.unshift(order);
@@ -1998,9 +2040,50 @@ function setUser(u) {
   $('#fWho').innerHTML = me ? `Pedido em nome de <b>${esc(me.name)}</b> · salvo em Meus pedidos` : 'Para enviar o pedido, crie sua conta ou entre.';
   $('#checkoutTxt').innerHTML = (me ? 'Finalizar no WhatsApp' : 'Criar conta e finalizar') + ' <span class="ar">→</span>';
   $('#fBtxt').innerHTML = (me ? 'Enviar no WhatsApp' : 'Criar conta e enviar') + ' <span class="ar">→</span>';
+  $('#adminLink').hidden = !(me && me.admin);
   if (!me) orders = null;
 }
 api('/api/auth/me').then(d => { authOn = true; acctBtn.hidden = false; setUser(d.user); }).catch(() => { });
+
+/* catálogo vivo: preço, sabores e estoque vêm do painel admin (/api/catalog).
+   Sem API (host estático), vale o que está em PRODUCTS. */
+let catAt = 0;
+async function loadCatalog() {
+  let d; try { d = await api('/api/catalog'); } catch (e) { return; }
+  catAt = Date.now();
+  const byId = Object.fromEntries(d.products.map(x => [x.id, x]));
+  for (const p of PRODUCTS) {
+    const x = byId[p.id];
+    if (!x) { p.off = true; continue; }          // desativado no painel
+    p.price = x.price;
+    p.flavors = x.flavors.map(f => [f.name, f.color, f.stock]);
+    p.off = !p.flavors.length;
+  }
+  refreshShop();
+}
+function stockTag(p) {
+  if (p.off) return ['Indisponível', 'out'];
+  const n = p.flavors.reduce((s, f) => s + (f[2] == null ? Infinity : f[2]), 0);
+  return n === 0 ? ['Esgotado', 'out'] : n <= 3 ? ['Últimas unidades', 'am'] : ['Em estoque', ''];
+}
+function refreshShop() {
+  if (active >= 0) $('#hPrice').innerHTML = `<small>R$</small>${fmt(PRODUCTS[active].price).slice(3)}`;
+  $$('.row[data-i]', cols).forEach(r => {
+    const p = PRODUCTS[+r.dataset.i], [t, c] = stockTag(p), tg = $('.tag', r);
+    $('.rt b', r).textContent = fmt(p.price); tg.textContent = t; tg.className = 'tag' + (c ? ' ' + c : '');
+  });
+  [...fModel.options].forEach((o, i) => { const p = PRODUCTS[i]; o.textContent = `${p.name} ${p.em} — ${p.off ? 'indisponível' : fmt(p.price)}`; o.disabled = soldOut(p); });
+  if (fModel.selectedOptions[0] && fModel.selectedOptions[0].disabled) { const k = PRODUCTS.findIndex(p => !soldOut(p)); if (k >= 0) fModel.value = k; }
+  fillFlavors();
+  // carrinho com os preços de hoje; sai o que deixou de existir
+  const before = cart.length;
+  cart = cart.filter(l => { const p = PRODUCTS.find(x => x.id === l.id); return p && !p.off && p.flavors.some(f => f[0] === l.flavor); });
+  cart.forEach(l => { l.total = calcLine(PRODUCTS.find(x => x.id === l.id), l.qty, l.kit); });
+  renderCart();
+  if (cart.length < before) toast('Um item do carrinho saiu do catálogo e foi removido');
+}
+loadCatalog();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && catAt && Date.now() - catAt > 60000) loadCatalog(); });
 
 /* login / cadastro */
 function authErr(msg, el) {
@@ -2144,7 +2227,8 @@ $('#ordList').addEventListener('click', async e => {
   } else if (act === 'again') {
     const add = o.items.map(it => {
       const p = PRODUCTS.find(x => x.id === it.id);
-      if (!p || !p.flavors.some(([f]) => f === it.flavor)) return null;
+      const f = p && !p.off && p.flavors.find(([n]) => n === it.flavor);
+      if (!f || left(p, f) < it.qty) return null;
       return { id: p.id, flavor: it.flavor, qty: it.qty, kit: !!it.kit, total: calcLine(p, it.qty, !!it.kit) };
     }).filter(Boolean);
     if (!add.length) { toast('Esses itens saíram do catálogo'); return; }
@@ -2181,11 +2265,11 @@ async function checkoutSaved(name, recv) {
     const { order } = await api('/api/orders', { body: { items: cart.map(({ id, flavor, qty, kit }) => ({ id, flavor, qty, kit })), receive: recv } });
     openWhatsApp(orderText(order.items, name, order.receive, order.code));
     if (orders) orders.unshift(order);
-    cart = []; renderCart(); toggleCart(false);
+    cart = []; renderCart(); toggleCart(false); loadCatalog();
     toast(`Pedido ${order.code} salvo em Meus pedidos · abrindo o WhatsApp`);
   } catch (err) {
     if (err.status === 401) { expired(); openAuth('login', () => $('#checkout').click(), 'Sua sessão expirou. Entre de novo para finalizar o pedido.'); }
-    else toast(err.message);
+    else { toast(err.message); if (err.status === 409 || err.status === 400) loadCatalog(); }
   } finally { checkingOut = false; }
 }
 function confetti() {
