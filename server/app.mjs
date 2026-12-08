@@ -199,9 +199,10 @@ async function routes(req, res, path) {
 
   if (path === '/api/orders' && method === 'POST') {
     const b = await readJSON(req);
-    if (await limited('order:' + uid, 30, 60 * 60 * 1000)) return fail(res, 429, 'Muitos pedidos em pouco tempo. Fale com a gente no Direct.');
+    if (await limited('order:' + uid, 30, 60 * 60 * 1000)) return fail(res, 429, 'Muitos pedidos em pouco tempo. Fale com a gente no WhatsApp.');
     const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
-    const receive = RECEIVE.includes(b.receive) ? b.receive : 'Combinar no Direct';
+    const receive = b.receive;
+    if (!RECEIVE.includes(receive)) return fail(res, 400, 'Escolha entrega ou retirada.');
     if (!items.length) return fail(res, 400, 'Pedido vazio.');
     const lines = [];
     for (const it of items) {
@@ -240,7 +241,7 @@ async function routes(req, res, path) {
     const o = await orderByCode(m[1], uid);
     if (!o) return fail(res, 404, 'Pedido não encontrado.');
     if (o.status === 'cancelado') return fail(res, 409, 'Este pedido já está cancelado.');
-    if (o.status !== 'aguardando') return fail(res, 409, 'Este pedido já foi confirmado — fale com a gente no Direct para alterar.');
+    if (o.status !== 'aguardando') return fail(res, 409, 'Este pedido já foi confirmado — fale com a gente no WhatsApp para alterar.');
     await run("UPDATE orders SET status = 'cancelado', updated_at = datetime('now') WHERE id = ? AND status = 'aguardando'", [Number(o.id)]);
     const [order] = await withItems([await orderByCode(m[1], uid)]);
     return send(res, 200, { order });
