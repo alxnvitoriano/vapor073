@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · VAPOR 073</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500;600&family=Orbitron:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070f; --ink:#f1efff; --mute:#8e89a8; --line:rgba(255,255,255,.1);
+  --cyan:#38e1ff; --violet:#9b5cff; --pink:#ff3fa4; --amber:#ffb547; --green:#5ef0b0; --red:#ff5d7a;
+  --card:#110e1d; --card2:#16122a;
+  --grad:linear-gradient(100deg,#38e1ff 0%,#9b5cff 52%,#ff3fa4 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.lbl{font:600 11px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.disp{font:700 28px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:5;background:rgba(8,7,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:62px}
+.logo{font:800 17px/1 Orbitron,sans-serif;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.logo small{font:600 11px "Barlow Semi Condensed";letter-spacing:.24em;color:var(--mute);-webkit-text-fill-color:var(--mute);margin-left:8px}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tab{height:36px;padding:0 14px;border-radius:99px;color:var(--mute);font-weight:500}
+.tab[aria-selected=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.me{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.me a,.me button{color:var(--ink);text-decoration:none;font-size:13px}
+.me a:hover,.me button:hover{color:var(--cyan)}
+
+/* botões e campos */
+.b{height:38px;padding:0 16px;border-radius:99px;background:var(--ink);color:#0c0a16;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .15s,opacity .15s}
+.b:hover{transform:translateY(-1px)}
+.b:disabled{opacity:.45;cursor:default;transform:none}
+.b.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.b.ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.b.ok{background:var(--green)}
+.b.warn{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1px rgba(255,93,122,.4)}
+.b.sm{height:32px;padding:0 12px;font-size:13px}
+.in{height:40px;width:100%;padding:0 12px;border-radius:10px;background:#0c0a16;border:1px solid var(--line);outline:none;transition:border-color .15s}
+.in:focus{border-color:var(--violet)}
+.in.bad{border-color:var(--red)}
+.in.saved{border-color:var(--green)}
+input[type=color]{width:40px;height:40px;padding:4px;border-radius:10px;background:#0c0a16;border:1px solid var(--line);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
+
+/* login / avisos */
+.center{min-height:calc(100vh - 62px);display:grid;place-items:center;padding:40px 20px}
+.box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.box p{color:var(--mute);font-size:14px;margin:10px 0 20px}
+.box form{display:grid;gap:12px}
+.box .err{color:var(--red);font-size:13px;min-height:1.2em}
+
+/* pedidos */
+main.wrap{padding-top:32px;padding-bottom:80px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.bar .disp{margin-right:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{height:34px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.chip b{font-weight:600;color:var(--ink);font-size:12px;background:rgba(255,255,255,.08);border-radius:99px;padding:1px 8px}
+.chip[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(155,92,255,.6)}
+.list{display:grid;gap:12px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:14px 20px}
+.ord h3{font:600 15px Inter;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ord h3 code{font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--cyan)}
+.ord .when{color:var(--mute);font-size:13px;font-weight:400}
+.ord .who{color:var(--mute);font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+.ord .who strong{color:var(--ink);font-weight:500}
+.ord ul{list-style:none;grid-column:1/-1;display:grid;gap:4px;font-size:14px;border-top:1px dashed var(--line);padding-top:12px}
+.ord li{display:flex;justify-content:space-between;gap:12px}
+.ord li span:last-child{color:var(--mute);white-space:nowrap}
+.ord .tot{text-align:right}
+.ord .tot strong{display:block;font:700 22px "Barlow Condensed";letter-spacing:.02em}
+.ord .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pill{font:600 11px "Barlow Semi Condensed";letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.pill.aguardando{background:rgba(255,181,71,.14);color:var(--amber)}
+.pill.confirmado{background:rgba(56,225,255,.14);color:var(--cyan)}
+.pill.entregue{background:rgba(94,240,176,.14);color:var(--green)}
+.pill.cancelado{background:rgba(255,255,255,.07);color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:60px 0;border:1px dashed var(--line);border-radius:16px}
+
+/* produtos */
+.prods{display:grid;gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.prod.off{opacity:.62}
+.ph{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ph h3{font:700 24px/1 "Barlow Condensed";text-transform:uppercase;margin-right:auto}
+.ph h3 span{color:var(--violet);margin-left:6px}
+.price{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.price .in{width:110px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+.sw input{appearance:none;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--green)}
+.sw input:checked::after{transform:translateX(16px)}
+.fl{display:grid;grid-template-columns:40px minmax(0,1fr) 150px 110px 32px;gap:8px 10px;align-items:center}
+.fl .hd{font:600 10px "Barlow Semi Condensed";letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.st{font-size:12px;font-weight:500;white-space:nowrap}
+.st.ok{color:var(--green)} .st.low{color:var(--amber)} .st.out{color:var(--red)} .st.free{color:var(--mute)}
+.del{width:32px;height:32px;border-radius:8px;color:var(--mute);font-size:18px;line-height:1}
+.del:hover{color:var(--red);background:rgba(255,93,122,.1)}
+.add{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.add .b{grid-column:span 2;justify-self:start}
+.hint{color:var(--mute);font-size:13px;margin:-8px 0 18px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:20;max-width:calc(100vw - 40px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(255,93,122,.5)}
+
+@media (max-width:720px){
+  .top .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:10px;gap:10px}
+  .tabs{order:3;margin-left:0;width:100%}
+  .ord{grid-template-columns:1fr}
+  .ord .tot{text-align:left}
+  .fl{grid-template-columns:40px minmax(0,1fr) 92px 32px}
+  .fl .hd.s,.fl .st{display:none}
+  .fl.add{grid-template-columns:40px minmax(0,1fr) 92px}
+  .fl.add .b{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">VAPOR 073<small>Painel</small></a>
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button class="tab" role="tab" data-tab="orders" aria-selected="true">Pedidos</button>
+    <button class="tab" role="tab" data-tab="products" aria-selected="false">Produtos e estoque</button>
+  </nav>
+  <div class="me" id="me" hidden><span id="meName"></span><a href="/">Ver site</a><button id="logout" type="button">Sair</button></div>
+</div></header>
+
+<section class="center" id="vLoading"><p class="lbl">Carregando…</p></section>
+
+<section class="center" id="vLogin" hidden>
+  <div class="box">
+    <h1 class="disp">Entrar no painel</h1>
+    <p>Acesso exclusivo da conta administradora da loja.</p>
+    <form id="loginForm">
+      <input class="in" type="email" name="email" placeholder="E-mail" autocomplete="username" required>
+      <input class="in" type="password" name="password" placeholder="Senha" autocomplete="current-password" required>
+      <div class="err" id="loginErr"></div>
+      <button class="b" type="submit">Entrar</button>
+    </form>
+  </div>
+</section>
+
+<section class="center" id="vMsg" hidden>
+  <div class="box">
+    <h1 class="disp" id="msgTitle"></h1>
+    <p id="msgText"></p>
+    <a class="b ghost" href="/" style="display:inline-flex;align-items:center">Voltar ao site</a>
+  </div>
+</section>
+
+<main class="wrap" id="vOrders" hidden>
+  <div class="bar">
+    <h1 class="disp">Pedidos</h1>
+    <span class="lbl" id="updated"></span>
+    <button class="b ghost sm" id="refresh" type="button">Atualizar</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="orders"></div>
+</main>
+
+<main class="wrap" id="vProducts" hidden>
+  <div class="bar"><h1 class="disp">Produtos e estoque</h1></div>
+  <p class="hint">As mudanças são salvas sozinhas e aparecem no site na hora. Estoque vazio = sem controle (nunca esgota). Cada pedido feito desconta do estoque; pedido cancelado devolve.</p>
+  <div class="prods" id="prods"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const BRL = n => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const LABEL = { aguardando: 'Aguardando', confirmado: 'Confirmados', entregue: 'Entregues', cancelado: 'Cancelados' };
+  const NEXT = { aguardando: ['confirmado', 'cancelado'], confirmado: ['entregue', 'cancelado'], entregue: [], cancelado: [] };
+  const ACT = { confirmado: ['Confirmar pedido', 'ok'], entregue: ['Marcar entregue', 'ok'], cancelado: ['Cancelar', 'warn'] };
+
+  // monta elementos sem innerHTML (nomes de cliente vêm de fora — nada de HTML injetado)
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== 'string') el[k] = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+    return el;
+  }
+
+  let toastT;
+  function toast(msg, err) {
+    const t = $('#toast'); t.textContent = msg; t.classList.toggle('err', !!err); t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), err ? 4200 : 2200);
+  }
+
+  async function api(path, body) {
+    const r = await fetch('/api/' + path, body === undefined ? { credentials: 'same-origin' }
+      : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let data = {}; try { data = await r.json(); } catch {}
+    if (r.status === 401) { show('login'); throw Object.assign(new Error(data.error || 'Sessão expirada.'), { quiet: true }); }
+    if (!r.ok) throw Object.assign(new Error(data.error || 'Erro ' + r.status), { status: r.status });
+    return data;
+  }
+
+  /* ---------- telas ---------- */
+  const VIEWS = { loading: '#vLoading', login: '#vLogin', msg: '#vMsg', orders: '#vOrders', products: '#vProducts' };
+  let me = null, tab = 'orders';
+  function show(v) {
+    for (const [k, s] of Object.entries(VIEWS)) $(s).hidden = k !== v;
+    const inside = v === 'orders' || v === 'products';
+    $('#tabs').hidden = !inside; $('#me').hidden = !me;
+  }
+  function message(title, text) { $('#msgTitle').textContent = title; $('#msgText').textContent = text; show('msg'); }
+
+  async function boot() {
+    let data;
+    try { data = await api('auth/me'); }
+    catch (e) { return message('Indisponível', e.status === 503 ? 'O banco de dados não está configurado neste ambiente.' : 'Não foi possível conectar. Tente de novo.'); }
+    me = data.user;
+    $('#meName').textContent = me ? me.name : '';
+    if (!me) return show('login');
+    if (!me.admin) return message('Sem acesso', 'Este painel é exclusivo da conta administradora da loja.');
+    go(tab);
+  }
+
+  function go(t) {
+    tab = t;
+    for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', b.dataset.tab === t);
+    show(t);
+    if (t === 'orders') loadOrders(); else loadProducts();
+  }
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.tab); });
+
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button'); $('#loginErr').textContent = ''; btn.disabled = true;
+    try { await api('auth/login', { email: f.email.value, password: f.password.value }); f.reset(); await boot(); }
+    catch (err) { $('#loginErr').textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+  $('#logout').addEventListener('click', async () => {
+    try { await api('auth/logout', {}); } catch {}
+    me = null; $('#me').hidden = true; show('login');
+  });
+
+  /* ---------- pedidos ---------- */
+  let filter = 'aguardando', loadingOrders = false;
+  async function loadOrders() {
+    if (loadingOrders) return; loadingOrders = true;
+    try {
+      const d = await api('admin/orders' + (filter ? '/' + filter : ''));
+      renderChips(d.counts); renderOrders(d.orders);
+      $('#updated').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { if (!e.quiet) toast(e.message, true); }
+    finally { loadingOrders = false; }
+  }
+  function renderChips(counts) {
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const chip = (key, label, n) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(filter === key), onclick: () => { filter = key; loadOrders(); } }, label, h('b', null, n));
+    $('#chips').replaceChildren(...Object.keys(LABEL).map(s => chip(s, LABEL[s], counts[s] || 0)), chip('', 'Todos', total));
+  }
+  function renderOrders(list) {
+    const box = $('#orders');
+    if (!list.length) return box.replaceChildren(h('div', { class: 'empty' }, filter ? `Nenhum pedido ${LABEL[filter].toLowerCase().replace(/s$/, '')}.` : 'Nenhum pedido ainda.'));
+    box.replaceChildren(...list.map(o => {
+      const when = new Date(o.createdAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      return h('article', { class: 'ord' },
+        h('div', null,
+          h('h3', null, h('code', null, o.code), h('span', { class: 'pill ' + o.status }, o.status), h('span', { class: 'when' }, when)),
+          h('div', { class: 'who' }, h('strong', null, o.customer.name), ' · ', h('a', { href: 'mailto:' + o.customer.email }, o.customer.email), ' · ', o.receive)),
+        h('div', { class: 'tot' }, h('span', { class: 'lbl' }, 'Total'), h('strong', null, BRL(o.total))),
+        h('ul', null, o.items.map(i => h('li', null,
+          h('span', null, `${i.qty}× ${i.label} — ${i.flavor}${i.kit ? ' + kit' : ''}`), h('span', null, BRL(i.total))))),
+        NEXT[o.status].length ? h('div', { class: 'acts' }, NEXT[o.status].map(s =>
+          h('button', { class: 'b sm ' + ACT[s][1], type: 'button', onclick: e => setStatus(o, s, e.currentTarget) }, ACT[s][0]))) : null);
+    }));
+  }
+  async function setStatus(o, status, btn) {
+    if (status === 'cancelado' && !confirm(`Cancelar o pedido ${o.code} de ${o.customer.name}? Os itens voltam para o estoque.`)) return;
+    btn.disabled = true;
+    try { await api(`admin/orders/${o.code}/status`, { status }); toast(`${o.code}: ${status}`); }
+    catch (e) { if (!e.quiet) toast(e.message, true); }
+    loadOrders();
+  }
+  $('#refresh').addEventListener('click', loadOrders);
+  // novos pedidos aparecem sozinhos enquanto a aba estiver aberta
+  setInterval(() => { if (tab === 'orders' && !document.hidden && !$('#vOrders').hidden) loadOrders(); }, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && tab === 'orders' && !$('#vOrders').hidden) loadOrders(); });
+
+  /* ---------- produtos ---------- */
+  async function loadProducts() {
+    try { const d = await api('admin/catalog'); $('#prods').replaceChildren(...d.products.map(productCard)); }
+    catch (e) { if (!e.quiet) toast(e.message, true); }
+  }
+  function replaceProduct(p) { const old = document.querySelector(`.prod[data-id="${p.id}"]`); if (old) old.replaceWith(productCard(p)); }
+
+  // salva um campo: borda verde se deu certo; se falhar, volta o valor anterior
+  async function save(input, path, body, prev) {
+    input.classList.remove('bad', 'saved');
+    try {
+      const d = await api(path, body);
+      input.classList.add('saved'); setTimeout(() => input.classList.remove('saved'), 1200);
+      return d;
+    } catch (e) {
+      if (!e.quiet) toast(e.message, true);
+      input.classList.add('bad');
+      if (prev !== undefined) { if (input.type === 'checkbox') input.checked = prev; else input.value = prev; }
+      return null;
+    }
+  }
+  const stockInfo = s => s === null ? ['sem controle', 'free'] : s === 0 ? ['esgotado', 'out'] : s <= 3 ? [`${s} — últimas`, 'low'] : [`${s} em estoque`, 'ok'];
+
+  function flavorRow(p, f) {
+    const [txt, cls] = stockInfo(f.stock);
+    const st = h('span', { class: 'st ' + cls }, txt);
+    const color = h('input', { type: 'color', value: f.color, title: 'Cor do sabor no site',
+      onchange: e => save(e.target, `admin/flavors/${f.id}`, { color: e.target.value }, f.color).then(d => d && (f.color = e.target.value)) });
+    const name = h('input', { class: 'in', value: f.name, maxlength: '40', 'aria-label': 'Nome do sabor',
+      onchange: async e => { const d = await save(e.target, `admin/flavors/${f.id}`, { name: e.target.value }, f.name); if (d) f.name = e.target.value.trim(); } });
+    const stock = h('input', { class: 'in', type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'sem controle', value: f.stock ?? '', 'aria-label': 'Estoque',
+      onchange: async e => {
+        const v = e.target.value === '' ? null : Number(e.target.value);
+        const d = await save(e.target, `admin/flavors/${f.id}`, { stock: v }, f.stock ?? '');
+        if (d) { f.stock = v; const [t, c] = stockInfo(v); st.textContent = t; st.className = 'st ' + c; }
+      } });
+    const del = h('button', { class: 'del', type: 'button', title: 'Remover sabor', 'aria-label': 'Remover ' + f.name,
+      onclick: async () => {
+        if (!confirm(`Remover o sabor "${f.name}" de ${p.name} ${p.em}? Ele some do site (pedidos antigos continuam no histórico).`)) return;
+        try { const d = await api(`admin/flavors/${f.id}/delete`, {}); replaceProduct(d.product); toast('Sabor removido'); }
+        catch (e) { if (!e.quiet) toast(e.message, true); }
+      } }, '×');
+    return [color, name, stock, st, del];
+  }
+
+  function productCard(p) {
+    const price = h('input', { class: 'in', type: 'number', min: '1', step: '0.01', value: p.price, 'aria-label': 'Preço',
+      onchange: async e => { const d = await save(e.target, `admin/products/${p.id}`, { price: e.target.value }, p.price); if (d) p.price = d.product.price; } });
+    const card = h('section', { class: 'prod' + (p.active ? '' : ' off'), 'data-id': p.id });
+    const active = h('input', { type: 'checkbox', checked: p.active,
+      onchange: async e => { const d = await save(e.target, `admin/products/${p.id}`, { active: e.target.checked }, p.active); if (d) { p.active = e.target.checked; card.classList.toggle('off', !p.active); } } });
+
+    const nName = h('input', { class: 'in', placeholder: 'Novo sabor', maxlength: '40' });
+    const nColor = h('input', { type: 'color', value: '#9b5cff', title: 'Cor' });
+    const nStock = h('input', { class: 'in', type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'sem controle', 'aria-label': 'Estoque do novo sabor' });
+    const addBtn = h('button', { class: 'b sm', type: 'button', onclick: async () => {
+      if (nName.value.trim().length < 2) { nName.classList.add('bad'); nName.focus(); return; }
+      addBtn.disabled = true;
+      try {
+        const d = await api(`admin/products/${p.id}/flavors`, { name: nName.value, color: nColor.value, stock: nStock.value === '' ? null : Number(nStock.value) });
+        replaceProduct(d.product); toast('Sabor adicionado');
+      } catch (e) { if (!e.quiet) toast(e.message, true); addBtn.disabled = false; }
+    } }, 'Adicionar');
+    nName.addEventListener('keydown', e => { if (e.key === 'Enter') addBtn.click(); });
+
+    card.append(
+      h('div', { class: 'ph' },
+        h('h3', null, p.name, h('span', null, p.em)),
+        h('label', { class: 'price' }, 'Preço R$', price),
+        h('label', { class: 'sw' }, active, 'À venda')),
+      h('div', { class: 'fl' },
+        h('span', { class: 'hd' }, 'Cor'), h('span', { class: 'hd' }, 'Sabor'), h('span', { class: 'hd' }, 'Estoque'), h('span', { class: 'hd s' }, 'Situação'), h('span'),
+        p.flavors.map(f => flavorRow(p, f))),
+      h('div', { class: 'fl add' }, nColor, nName, nStock, addBtn));
+    if (!p.flavors.length) card.querySelector('.fl').after(h('p', { class: 'hint', style: 'margin:12px 0 0' }, 'Sem sabores: o produto não aparece para compra até ganhar pelo menos um.'));
+    return card;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
