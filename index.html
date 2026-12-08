@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vapor 073 · Pods</title>
-<meta name="description" content="Vapor 073 — pods descartáveis Lady Lumma, Elfbar, Icekng e Ignite. Escolha seu próximo nível e chame no Direct.">
+<meta name="description" content="Vapor 073 — pods descartáveis Lady Lumma, Elfbar, Icekng e Ignite. Escolha seu próximo nível e peça pelo WhatsApp.">
 <meta name="theme-color" content="#08070f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,17 @@ img,svg{display:block}
 .cart-tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font:600 13px "Barlow Semi Condensed";letter-spacing:.18em}
 .cart-tot b{font:600 28px/1 "Barlow Condensed";letter-spacing:0}
 .cart-pop .btn{width:100%}
+.cart-pop{max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.cart-co{border-top:1px solid var(--line);padding-top:14px}
+.cart-co[hidden]{display:none}
+.cart-co .fld{margin-bottom:12px}
+.cart-co .fld input{height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:#0b0915;transition:border-color .3s}
+.seg button{height:36px;border-radius:10px;font:600 11.5px/1 "Barlow Semi Condensed";letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:background-color .3s,color .3s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{background:#f1efff;color:#0c0a16}
+.seg.bad{border-color:#ff5d8f}
+.fld select.bad{border-color:#ff5d8f}
 
 /* ---------- hero ---------- */
 #hero{position:relative}
@@ -334,6 +345,7 @@ section{position:relative}
 .done h4{font:600 52px/.9 "Barlow Condensed";text-transform:uppercase}
 .done p{color:#cfcbe6;margin:14px 0 6px}
 .done code{font:600 14px "Barlow Semi Condensed";letter-spacing:.24em;color:var(--cyan);margin-bottom:22px;display:block}
+.done code[hidden]{display:none}
 .done canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* footer */
@@ -607,15 +619,19 @@ body.has-cur.hide-cur .cur{opacity:0}
   </nav>
   <button class="cart-pill" id="cartBtn" aria-haspopup="true" aria-expanded="false" aria-label="Carrinho"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cl">CARRINHO</span> <span class="badge" id="badge">0</span></button>
   <button class="acct-pill" id="acctBtn" hidden aria-label="Entrar na sua conta"><span class="av" id="acctAv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg></span><span class="al" id="acctLbl">ENTRAR</span></button>
-  <a class="btn mag" href="#pedido" data-go="pedido">Chame no Direct</a>
+  <a class="btn mag" href="#pedido" data-go="pedido">Peça no WhatsApp</a>
 </header>
 
 <div class="cart-pop" id="cartPop" role="dialog" aria-label="Carrinho">
   <h5>SEU CARRINHO</h5>
   <div class="cart-lines" id="cartLines"></div>
   <div class="cart-tot"><span>TOTAL</span><b id="cartTot">R$ 0</b></div>
+  <div class="cart-co" id="cartCo">
+    <div class="fld"><label for="cName">Seu nome</label><input id="cName" autocomplete="name" maxlength="60" placeholder="Como devemos te chamar?"></div>
+    <div class="fld"><label id="cRecvL">Recebimento</label><div class="seg" id="cRecv" role="radiogroup" aria-labelledby="cRecvL"><button type="button" role="radio" aria-checked="false" data-r="Retirada">Retirada</button><button type="button" role="radio" aria-checked="false" data-r="Entrega">Entrega</button></div></div>
+  </div>
   <div class="cart-hint" id="cartHint" hidden><span>Entre para salvar este pedido em Meus pedidos.</span><button type="button" id="cartLogin">Entrar</button></div>
-  <button class="btn" id="checkout">Finalizar no Direct <span class="ar">→</span></button>
+  <button class="btn" id="checkout">Finalizar no WhatsApp <span class="ar">→</span></button>
 </div>
 
 <main>
@@ -688,7 +704,7 @@ body.has-cur.hide-cur .cur{opacity:0}
   <div class="pin">
     <div class="head">
       <h2 class="h2 split">Sabores<br><span class="gtxt">em órbita</span></h2>
-      <div class="lbl">Role para atravessar a galáxia de sabores. Os disponíveis variam por modelo — confirme no Direct.</div>
+      <div class="lbl">Role para atravessar a galáxia de sabores. Os disponíveis variam por modelo — confirme no WhatsApp.</div>
     </div>
     <div class="ftrack" id="ftrack"></div>
   </div>
@@ -709,11 +725,11 @@ body.has-cur.hide-cur .cur{opacity:0}
 <section class="order" id="pedido">
   <div>
     <div class="lbl c rv">✦ PEDIDO</div>
-    <h2 class="h2 split rv" style="margin-top:22px">Chame<br><span class="gtxt">no Direct.</span></h2>
+    <h2 class="h2 split rv" style="margin-top:22px">Peça no<br><span class="gtxt">WhatsApp.</span></h2>
     <div class="tl" id="tl">
       <div class="rail"><i id="rail"></i></div>
       <div class="step"><h5>01 · Escolha seu pod</h5><p>Gire o anel, abra o pod e escolha sabor e quantidade. Tudo vai para o carrinho.</p></div>
-      <div class="step"><h5>02 · Mande no Direct</h5><p>Seu pedido já sai pronto em texto. É só colar na conversa com a gente.</p></div>
+      <div class="step"><h5>02 · Envie no WhatsApp</h5><p>O pedido abre pronto na conversa com o vendedor: seu nome, os produtos, o valor e se é entrega ou retirada. É só enviar.</p></div>
       <div class="step"><h5>03 · Retire ou receba</h5><p>Combinamos retirada ou entrega e confirmamos o pagamento na conversa.</p></div>
     </div>
     <div class="info rv">
@@ -723,24 +739,24 @@ body.has-cur.hide-cur .cur{opacity:0}
   </div>
   <form class="form rv" id="form" novalidate>
     <h3>Monte seu pedido</h3>
-    <p>Preencha e a gente gera a mensagem pronta para o Direct.</p>
+    <p>Preencha e o pedido abre pronto no WhatsApp do vendedor.</p>
     <div class="fg">
       <div class="fld"><label for="fModel">Modelo</label><select id="fModel"></select></div>
       <div class="fld"><label for="fFlavor">Sabor</label><select id="fFlavor"></select></div>
       <div class="fld"><label>Quantidade</label><div class="qty" data-q><button type="button" data-d="-1" aria-label="Menos">−</button><output id="fQty">1</output><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
-      <div class="fld"><label for="fRecv">Recebimento</label><select id="fRecv"><option>Retirada</option><option>Entrega</option><option>Combinar no Direct</option></select></div>
+      <div class="fld"><label for="fRecv">Recebimento</label><select id="fRecv"><option value="" disabled selected>Entrega ou retirada?</option><option>Retirada</option><option>Entrega</option></select></div>
       <div class="fld full"><label for="fName">Seu nome</label><input id="fName" autocomplete="given-name" placeholder="Como devemos te chamar?" required></div>
     </div>
     <label class="check"><input type="checkbox" id="fAge" required> Confirmo que tenho 18 anos ou mais.</label>
-    <button class="btn mag" type="submit"><span class="btxt">Gerar pedido <span class="ar">→</span></span><span class="spin"></span></button>
+    <button class="btn mag" type="submit"><span class="btxt">Enviar no WhatsApp <span class="ar">→</span></span><span class="spin"></span></button>
     <div class="done" id="done">
       <canvas id="confetti"></canvas>
       <svg viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="40" stroke="url(#gck)" stroke-width="3"/><path d="M28 46 L40 58 L63 33" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <defs><linearGradient id="gck" x1="0" x2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".5" stop-color="#9b5cff"/><stop offset="1" stop-color="#ff3fa4"/></linearGradient></defs></svg>
-      <h4>Pedido pronto</h4>
+      <h4>Pedido enviado</h4>
       <p id="doneTxt"></p>
       <code id="doneCode">V073-0000</code>
-      <a class="btn" id="doneDirect" target="_blank" rel="noopener">Abrir o Direct <span class="ar">→</span></a>
+      <a class="btn" id="doneWa" target="_blank" rel="noopener">Abrir o WhatsApp <span class="ar">→</span></a>
     </div>
   </form>
 </section>
@@ -814,7 +830,7 @@ body.has-cur.hide-cur .cur{opacity:0}
     <div class="tabp" data-p="prof">
       <dl class="prof" id="profDl"></dl>
       <div class="prof-a"><button class="mini danger" type="button" id="logout">Sair da conta</button></div>
-      <p class="prof-note">O status dos pedidos é atualizado pela loja depois da confirmação no Direct.</p>
+      <p class="prof-note">O status dos pedidos é atualizado pela loja depois da confirmação no WhatsApp.</p>
     </div>
   </div>
 </aside>
@@ -830,6 +846,7 @@ body.has-cur.hide-cur .cur{opacity:0}
 'use strict';
 /* ===================== CONFIG ===================== */
 const INSTAGRAM_URL = 'https://ig.me/m/vapor073';   // ← troque pelo @ da loja
+const WHATSAPP = '5599992185615';   // ← WhatsApp do vendedor: 55 + DDD + número, só dígitos. Teste: (99) 99218-5615
 const KIT_PRICE = 19;
 
 const PRODUCTS = [
@@ -1118,7 +1135,7 @@ function drawDisc() {
 }
 
 /* ===================== ring canvas (on rotation change) ===================== */
-const RIM_TXT = 'VAPOR Ø73 · ESCOLHA SEU PRÓXIMO NÍVEL · CHAME NO DIRECT · POD ORIGINAL · ';
+const RIM_TXT = 'VAPOR Ø73 · ESCOLHA SEU PRÓXIMO NÍVEL · PEÇA NO WHATSAPP · POD ORIGINAL · ';
 const SCALE_TXT = '5K  10K  15K  20K  25K  30K  35K  40K  ·  PUFFS  ·  ';
 let rimG = null, scaleG = null, rimFS = 13;
 function glyphs(str, font, fs, ls) {
@@ -1611,7 +1628,7 @@ cols.innerHTML = COLS.map((name, c) => {
   return `<div class="col rv"><h4 class="lbl c">${name}</h4>${rows}${ex}</div>`;
 }).join('');
 $$('.row', cols).forEach(r => {
-  const act = () => r.dataset.i != null ? openDrawer(+r.dataset.i) : toast(`${r.dataset.x} — avisamos no Direct quando chegar`);
+  const act = () => r.dataset.i != null ? openDrawer(+r.dataset.i) : toast(`${r.dataset.x} — em breve. Pergunte no WhatsApp`);
   r.addEventListener('click', act);
   r.addEventListener('keydown', e => { if (e.key === 'Enter') act(); });
   r.addEventListener('pointermove', e => { const b = r.getBoundingClientRect(); r.style.setProperty('--mx', (e.clientX - b.left) + 'px'); r.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
@@ -1810,6 +1827,7 @@ function renderCart() {
     return `<div class="cline"><div class="cthumb">${podArt(p)}</div><div><b>${p.name} ${p.em}</b><small>${l.flavor} · ${l.qty} un.${l.kit ? ' · cabo USB-C' : ''}</small></div><span class="pr">${fmt(l.total)}</span><button class="rm" data-k="${k}" aria-label="Remover">✕</button></div>`;
   }).join('') : '<div class="cart-empty">Seu carrinho está vazio. Gire o anel e escolha um pod.</div>';
   $('#cartTot').textContent = fmt(cart.reduce((s, l) => s + l.total, 0));
+  $('#cartCo').hidden = !cart.length;
   store.set('v073-cart', cart);
 }
 $('#cartLines').addEventListener('click', e => { const b = e.target.closest('.rm'); if (!b) return; cart.splice(+b.dataset.k, 1); renderCart(); });
@@ -1819,20 +1837,48 @@ function toggleCart(force) {
 }
 cartBtn.onclick = e => { e.stopPropagation(); toggleCart(); };
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#cartPop,#cartBtn')) toggleCart(false); });
-function orderText(lines, name, recv) {
-  const tot = lines.reduce((s, l) => s + l.total, 0);
-  return `Olá, Vapor 073! ${name ? 'Aqui é ' + name + '. ' : ''}Quero fazer um pedido:\n` +
-    lines.map(l => { const p = PRODUCTS.find(x => x.id === l.id); return `• ${l.qty}x ${p ? p.name + ' ' + p.em : l.label} — ${l.flavor}${l.kit ? ' + cabo USB-C' : ''} (${fmt(l.total)})`; }).join('\n') +
-    `\nTotal: ${fmt(tot)}${recv ? '\nRecebimento: ' + recv : ''}`;
+/* ===================== WhatsApp: mensagem do pedido ===================== */
+// *texto* sai em negrito no WhatsApp
+function orderText(lines, name, recv, code) {
+  const tot = Math.round(lines.reduce((s, l) => s + l.total, 0) * 100) / 100;
+  return [
+    `Olá, Vapor 073! Aqui é *${name}*.`,
+    'Quero fazer este pedido:',
+    '',
+    ...lines.map(l => { const p = PRODUCTS.find(x => x.id === l.id); return `• ${l.qty}x ${p ? p.name + ' ' + p.em : l.label} — ${l.flavor}${l.kit ? ' + cabo USB-C' : ''} (${fmt(l.total)})`; }),
+    '',
+    `*Total:* ${fmt(tot)}`,
+    `*Recebimento:* ${recv}`,
+    ...(code ? [`*Pedido:* ${code}`] : []),
+  ].join('\n');
 }
-async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
-$('#checkout').onclick = async () => {
+const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+function openWhatsApp(text) {
+  const w = window.open(waLink(text), '_blank');
+  if (w) { try { w.opener = null; } catch (e) { } }
+  else location.href = waLink(text);   // pop-up bloqueado (comum no celular): abre na mesma aba
+}
+
+/* nome + entrega/retirada no carrinho */
+let cRecv = '';
+$('#cName').value = store.get('v073-name', '') || '';
+$('#cRecv').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  cRecv = b.dataset.r;
+  $$('#cRecv [data-r]').forEach(x => x.setAttribute('aria-checked', x === b));
+  $('#cRecv').classList.remove('bad');
+});
+$('#cName').addEventListener('input', () => $('#cName').classList.remove('bad'));
+$('#checkout').onclick = () => {
   if (!cart.length) { toast('Carrinho vazio — escolha um pod primeiro'); return; }
-  if (me) return checkoutSaved();
-  const ok = await copyText(orderText(cart));
+  const name = $('#cName').value.trim().replace(/\s+/g, ' ');
+  if (name.length < 2) { $('#cName').classList.add('bad'); $('#cName').focus(); toast('Diz pra gente o seu nome'); return; }
+  if (!cRecv) { $('#cRecv').classList.add('bad'); toast('Escolha entrega ou retirada'); return; }
+  store.set('v073-name', name);
+  if (me) return checkoutSaved(name, cRecv);
+  openWhatsApp(orderText(cart, name, cRecv));
   toggleCart(false);
-  toast(ok ? 'Pedido copiado — é só colar no nosso Direct' : 'Abrindo o Direct…');
-  setTimeout(() => window.open(INSTAGRAM_URL, '_blank', 'noopener'), 600);
+  toast('Abrindo o WhatsApp com o seu pedido…');
 };
 $('#drAdd').onclick = () => {
   if (drawerIdx < 0) return;
@@ -1878,39 +1924,42 @@ const fillFlavors = () => fFlavor.innerHTML = PRODUCTS[+fModel.value].flavors.ma
 fModel.onchange = fillFlavors; fillFlavors();
 let fQ = 1;
 $('[data-q]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fQ = clamp(fQ + +b.dataset.d, 1, 10); $('#fQty').textContent = fQ; });
-$('#doneDirect').href = INSTAGRAM_URL; $('#igLink').href = INSTAGRAM_URL;
-form.addEventListener('submit', e => {
+$('#igLink').href = INSTAGRAM_URL;
+$('#fName').value = store.get('v073-name', '') || '';
+$('#fName').addEventListener('input', () => $('#fName').classList.remove('bad'));
+$('#fRecv').addEventListener('change', () => $('#fRecv').classList.remove('bad'));
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('#fName').value.trim();
-  if (!name) { $('#fName').focus(); toast('Diz pra gente o seu nome'); return; }
+  if (form.classList.contains('loading')) return;
+  const name = $('#fName').value.trim().replace(/\s+/g, ' ');
+  const recv = $('#fRecv').value;
+  if (name.length < 2) { $('#fName').classList.add('bad'); $('#fName').focus(); toast('Diz pra gente o seu nome'); return; }
+  if (!recv) { $('#fRecv').classList.add('bad'); $('#fRecv').focus(); toast('Escolha entrega ou retirada'); return; }
   if (!$('#fAge').checked) { toast('Confirme que você tem 18 anos ou mais'); return; }
+  store.set('v073-name', name);
   form.classList.add('loading');
-  setTimeout(async () => {
-    const p = PRODUCTS[+fModel.value];
-    let t = p.price * fQ; if (fQ >= 3) t *= .9;
-    const line = { id: p.id, flavor: fFlavor.value, qty: fQ, kit: false, total: Math.round(t * 100) / 100 };
-    const recv = $('#fRecv').value;
-    let code = '', saved = false;
-    if (me) {
-      try {
-        const { order } = await api('/api/orders', { body: { items: [{ id: p.id, flavor: line.flavor, qty: fQ, kit: false }], receive: recv } });
-        code = order.code; line.total = order.total; saved = true;
-        if (orders) orders.unshift(order);
-      } catch (err) {
-        if (err.status === 401) setUser(null);
-        toast(err.status === 401 ? 'Sessão expirada — o pedido segue pelo Direct, sem salvar na conta' : 'Não deu para salvar na conta — o pedido segue pelo Direct');
-      }
+  const p = PRODUCTS[+fModel.value];
+  const line = { id: p.id, flavor: fFlavor.value, qty: fQ, kit: false, total: calcLine(p, fQ, false) };
+  let code = '', saved = false;
+  if (me) {
+    try {
+      const { order } = await api('/api/orders', { body: { items: [{ id: p.id, flavor: line.flavor, qty: fQ, kit: false }], receive: recv } });
+      code = order.code; line.total = order.total; saved = true;
+      if (orders) orders.unshift(order);
+    } catch (err) {
+      if (err.status === 401) setUser(null);
+      toast(err.status === 401 ? 'Sessão expirada — o pedido segue pelo WhatsApp, sem salvar na conta' : 'Não deu para salvar na conta — o pedido segue pelo WhatsApp');
     }
-    if (!code) code = 'V073-' + String(Math.floor(1000 + Math.random() * 9000));
-    const txt = orderText([line], name, recv) + `\nCódigo: ${code}`;
-    const ok = await copyText(txt);
-    const note = saved ? ' Salvo em Meus pedidos.' : (authOn && !me ? ' Entre na sua conta para acompanhar os próximos.' : '');
-    $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${fFlavor.value} · ${fmt(line.total)}${ok ? ' — mensagem copiada, é só colar no Direct.' : ''}${note}`;
-    $('#doneCode').textContent = code;
-    form.classList.remove('loading'); form.classList.add('ok');
-    confetti();
-    setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); if (me) $('#fName').value = firstName(me.name); }, 9000);
-  }, 1100);
+  }
+  const txt = orderText([line], name, recv, code);
+  openWhatsApp(txt);
+  $('#doneWa').href = waLink(txt);
+  const note = saved ? ' Salvo em Meus pedidos.' : (authOn && !me ? ' Entre na sua conta para acompanhar os próximos.' : '');
+  $('#doneTxt').textContent = `${fQ}x ${p.name} ${p.em} · ${line.flavor} · ${fmt(line.total)} · ${recv}.${note} Se o WhatsApp não abriu, toque abaixo.`;
+  $('#doneCode').textContent = code; $('#doneCode').hidden = !code;
+  form.classList.remove('loading'); form.classList.add('ok');
+  confetti();
+  setTimeout(() => { form.classList.remove('ok'); form.reset(); fQ = 1; $('#fQty').textContent = 1; fillFlavors(); $('#fName').value = store.get('v073-name', '') || ''; }, 9000);
 });
 
 /* ===================== conta: login + meus pedidos ===================== */
@@ -1950,7 +1999,7 @@ function setUser(u) {
   $('#acctAv').innerHTML = me ? esc(firstName(me.name).charAt(0).toUpperCase()) : personSVG;
   acctBtn.setAttribute('aria-label', me ? 'Minha conta e meus pedidos' : 'Entrar na sua conta');
   $('#cartHint').hidden = !!me || !authOn;
-  if (me && !$('#fName').value) $('#fName').value = firstName(me.name);
+  if (me) { for (const id of ['#fName', '#cName']) if (!$(id).value) $(id).value = me.name; }
   if (!me) orders = null;
 }
 api('/api/auth/me').then(d => { authOn = true; acctBtn.hidden = false; setUser(d.user); }).catch(() => { });
@@ -2079,7 +2128,7 @@ function renderOrders() {
       const p = PRODUCTS.find(x => x.id === it.id);
       return `<li><div class="cthumb">${p ? podArt(p) : ''}</div><div><b>${esc(it.label)}</b><small>${esc(it.flavor)} · ${it.qty} un.${it.kit ? ' · cabo USB-C' : ''}</small></div><span class="pr">${fmt(it.total)}</span></li>`;
     }).join('');
-    const acts = (open ? `<button class="mini pri" type="button" data-act="send" data-code="${code}">Enviar no Direct</button>` : '') +
+    const acts = (open ? `<button class="mini pri" type="button" data-act="send" data-code="${code}">Enviar no WhatsApp</button>` : '') +
       `<button class="mini" type="button" data-act="again" data-code="${code}">Pedir de novo</button>` +
       (open ? `<button class="mini danger" type="button" data-act="cancel" data-code="${code}">Cancelar</button>` : '');
     return `<article class="ord" style="--sc:${col}"><div class="ord-h"><div><div class="ord-code">${code}</div><small>${fmtDate(o.createdAt)} · ${esc(o.receive)}</small></div><span class="st"><i></i>${lab}</span></div>${trk}<ul>${items}</ul><div class="ord-f"><span>Total</span><b>${fmt(o.total)}</b></div><div class="ord-a">${acts}</div></article>`;
@@ -2092,9 +2141,8 @@ $('#ordList').addEventListener('click', async e => {
   if (act === 'shop') { closeAcct(); goSection('catalogo'); return; }
   if (!o) return;
   if (act === 'send') {
-    const ok = await copyText(orderText(o.items, firstName(me && me.name), o.receive) + `\nCódigo: ${o.code}`);
-    toast(ok ? `Pedido ${o.code} copiado — é só colar no Direct` : 'Abrindo o Direct…');
-    setTimeout(() => window.open(INSTAGRAM_URL, '_blank', 'noopener'), 600);
+    openWhatsApp(orderText(o.items, store.get('v073-name', '') || (me && me.name) || '', o.receive, o.code));
+    toast(`Abrindo o WhatsApp com o pedido ${o.code}…`);
   } else if (act === 'again') {
     const add = o.items.map(it => {
       const p = PRODUCTS.find(x => x.id === it.id);
@@ -2127,17 +2175,16 @@ $('#logout').onclick = async () => {
   setUser(null); closeAcct(); toast('Você saiu da conta');
 };
 
-/* checkout com conta: grava o pedido antes de abrir o Direct */
+/* checkout com conta: grava o pedido antes de abrir o WhatsApp */
 let checkingOut = false;
-async function checkoutSaved() {
+async function checkoutSaved(name, recv) {
   if (checkingOut) return; checkingOut = true;
   try {
-    const { order } = await api('/api/orders', { body: { items: cart.map(({ id, flavor, qty, kit }) => ({ id, flavor, qty, kit })), receive: 'Combinar no Direct' } });
-    const ok = await copyText(orderText(order.items, firstName(me.name), order.receive) + `\nCódigo: ${order.code}`);
+    const { order } = await api('/api/orders', { body: { items: cart.map(({ id, flavor, qty, kit }) => ({ id, flavor, qty, kit })), receive: recv } });
+    openWhatsApp(orderText(order.items, name, order.receive, order.code));
     if (orders) orders.unshift(order);
     cart = []; renderCart(); toggleCart(false);
-    toast(`Pedido ${order.code} salvo em Meus pedidos${ok ? ' · mensagem copiada' : ''}`);
-    setTimeout(() => window.open(INSTAGRAM_URL, '_blank', 'noopener'), 900);
+    toast(`Pedido ${order.code} salvo em Meus pedidos · abrindo o WhatsApp`);
   } catch (err) {
     if (err.status === 401) { expired(); openAuth('login', () => toggleCart(true)); }
     else toast(err.message);

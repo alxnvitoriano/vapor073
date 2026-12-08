@@ -5,7 +5,7 @@ export const KIT_PRICE = 19;
 export const BULK_MIN = 3;        // 3+ unidades: 10% OFF
 export const BULK_OFF = 0.10;
 export const MAX_QTY = 10;
-export const RECEIVE = ['Retirada', 'Entrega', 'Combinar no Direct'];
+export const RECEIVE = ['Retirada', 'Entrega'];
 
 export const CATALOG = {
   lumma20: { name: 'Lady Lumma', em: '20K', price: 119, flavors: ['Mint Ice', 'Lemon Lime', 'Watermelon Ice', 'Green Apple'] },
